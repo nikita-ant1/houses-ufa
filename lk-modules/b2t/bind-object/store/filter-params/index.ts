@@ -17,7 +17,7 @@ export interface Params {
   order_by_field: StrOrNull,
 };
 
-const useFilterParams = defineStore('filterParams', () => {
+const useFilterParams = defineStore('b2tBindObjectFilterParams', () => {
   const route = useRoute();
 
   const params: Params = reactive(init());

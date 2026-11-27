@@ -1,7 +1,7 @@
 import { defineStore } from 'pinia';
 import { useDataFetch } from '@/composables/useDataFetch';
 
-export const useClientProfile = defineStore('clientProfile', () => {
+export const useClientProfile = defineStore('b2tClientProfile', () => {
   const config = useRuntimeConfig();
 
   const {

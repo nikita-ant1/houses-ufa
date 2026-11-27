@@ -8,7 +8,7 @@ import { useRoute } from 'vue-router';
 
 export type CurrentTypes = 'flats' | 'towns' | 'out-city-flats';
 
-const useMainFilter = defineStore('mainFilter', () => {
+const useMainFilter = defineStore('b2tBindObjectMainFilter', () => {
   const complexStore = useComplexesStore();
   const townsStore = useTownsStore();
   const filterParams = useFilterParams();

@@ -2,7 +2,7 @@ import type { Image } from '@/types/share';
 import { defineStore } from 'pinia';
 import { useDataFetch } from '@/composables/useDataFetch';
 
-export const useTownProgress = defineStore('complexProgress', () => {
+export const useTownProgress = defineStore('townProgress', () => {
   const filterType = ref<'album' | 'camera'>('camera');
   const albumParams = reactive(initAlbumParams());
 

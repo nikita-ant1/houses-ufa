@@ -3,7 +3,7 @@ import { useTowns } from './composables/use-towns';
 import { useParams } from './composables/use-params';
 import { useFilterParams } from '../filter-params';
 
-const useTownsFilter = defineStore('townsFilter', () => {
+const useTownsFilter = defineStore('b2tBindObjectTownsFilter', () => {
   const globalParams = useFilterParams();
   const { params, queryParams, clearParams, init } = useParams(globalParams.params);
   const { towns, loading, loadingNext, pagination, show, next } = useTowns(queryParams);

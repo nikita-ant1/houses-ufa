@@ -3,7 +3,7 @@ import { useFlats } from './composables/use-flats';
 import { useParams } from './composables/use-params';
 import { useFilterParams } from '../filter-params';
 
-const useFlatsFilter = defineStore('flatsFilter', () => {
+const useFlatsFilter = defineStore('b2tBindObjectFlatsFilter', () => {
   const globalParams = useFilterParams();
   const { params, clearParams, queryParams, init } = useParams(globalParams.params);
   const { flats, loading, loadingNext, pagination, show, next } = useFlats(queryParams);

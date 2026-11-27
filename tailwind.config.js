@@ -2,11 +2,12 @@
 module.exports = {
   prefix: 'tw-',
   content: [
-    './store/**/*.ts',
+    './stores/**/*.ts',
     './components/**/*.{js,vue,ts}',
     './layouts/**/*.vue',
     './pages/**/*.vue',
-    './other-modules/**/*.vue',
+    './other-modules/**/*.{vue,ts}',
+    './lk-modules/**/*.{vue,ts}',
     './plugins/**/*.{js,ts}',
     './nuxt.config.{js,ts}',
     './app.vue',
