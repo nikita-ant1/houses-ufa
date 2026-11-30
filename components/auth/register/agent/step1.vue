@@ -9,7 +9,7 @@
         v-model="form.full_name"
       />
       <BaseInput rules="required|email" name="E-mail" label="E-mail" placeholder="mail@mail.com" v-model="form.email" />
-      <BaseInput type="date" rules="required" name="birthday" label="Дата рождения" v-model="form.birthday" />
+      <BaseInput type="date" name="birthday" label="Дата рождения (необязательно)" v-model="form.birthday" />
       <BaseInput
         disabled
         name="cellphone"

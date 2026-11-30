@@ -2,9 +2,8 @@
   <Form @submit="register" v-slot="{ isSubmitting }" class="tw-grid tw-gap-8">
     <div class="tw-grid tw-gap-5">
       <BaseInput
-        rules="required"
         name="inn"
-        label="ИНН"
+        label="ИНН (необязательно)"
         placeholder="000000000"
         v-model="form.inn"
       />
@@ -89,7 +88,11 @@ async function createUser() {
   try {
     await $fetch<Response>('b2v/b2t/registration-forms', {
       method: 'post',
-      body: form,
+      body: {
+        ...form,
+        birthday: form.birthday || null,
+        inn: form.inn.trim() || null,
+      },
       baseURL: config.public.rootApi,
       headers: {
         Authorization: 'Bearer ' + authStore.tempToken,
