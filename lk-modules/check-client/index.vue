@@ -37,7 +37,7 @@
                   name="consumer_phone"
                   maska="+7 (###) ### ## ##"
                   placeholder="+7 (999) 999 99-99"
-                  v-model="store.form.consumer_phone"
+                  v-model="form.consumer_phone"
                 />
                 <BaseInput
                   class="check-client-form__input"
@@ -45,7 +45,7 @@
                   label="ФИО"
                   name="consumer_full_name"
                   placeholder="Иванов Иван Иванович"
-                  v-model="store.form.consumer_full_name"
+                  v-model="form.consumer_full_name"
                 />
               </div>
             </div>
@@ -58,14 +58,14 @@
                   name="backup_phone"
                   maska="+7 (###) ### ## ##"
                   placeholder="+7 (999) 999 99-99"
-                  v-model="store.form.backup_phone"
+                  v-model="form.backup_phone"
                 />
                 <BaseInput
                   class="check-client-form__input"
                   label="ФИО"
                   name="backup_full_name"
                   placeholder="Иванов Иван Иванович"
-                  v-model="store.form.backup_full_name"
+                  v-model="form.backup_full_name"
                 />
               </div>
             </div>
@@ -93,18 +93,18 @@
             label="Встреча в офисе продаж"
             name="chosen_meeting_date_option"
             v-bind="selectPropsSimple(officeVisitTimeOptions)"
-            v-model="store.form.chosen_meeting_date_option"
+            v-model="form.chosen_meeting_date_option"
           />
           <BaseInput
             class="check-client-form__comment-input"
             label="Комментарий"
             name="comment"
             placeholder="Текст комментария"
-            v-model="store.form.comment"
+            v-model="form.comment"
           />
           <BaseCheckbox
             class="check-client-form__rel"
-            v-model="store.form.manager_communication_consent"
+            v-model="form.manager_communication_consent"
             name="manager_communication_consent"
             :unchecked-value="false"
             :checked-value="true"
@@ -121,10 +121,10 @@
             {{ clientMsg.text }}
           </p>
           <template v-if="clientMsg.type === 'success'">
-            <BaseButton v-if="finishAction === 'to-clients'" class="check-client-form__btn" to="/lk/b2t/clients">
+            <BaseButton v-if="finishAction === 'to-clients'" class="check-client-form__btn" :to="`/lk/${role}/clients`">
               Перейти в клиенты
             </BaseButton>
-            <BaseButton v-else-if="finishAction === 'close'" class="check-client-form__btn" @click="$emit('finish')">
+            <BaseButton v-else-if="finishAction === 'close'" class="check-client-form__btn" @click="hide">
               Завершить
             </BaseButton>
           </template>
@@ -138,33 +138,27 @@
 </template>
 
 <script setup lang="ts">
-  import { SubmissionHandler, Form } from 'vee-validate';
-  import { useSyncProps } from '@/composables/useSyncProp';
-  import { useCheckClient } from './store';
+  import { Form, type SubmissionHandler } from 'vee-validate';
+  import { useCheckClient } from './composables/useCheckClient';
+  import type { CheckClientBody, ShopperRole } from '@/repositories/lk/shoppers';
   import type { Flat } from '@/types/estate/flat';
   import type { Town } from '@/types/estate/town';
   import FlatItem from './components/FlatItem.vue';
   import TownItem from './components/TownItem.vue';
-  import { cleanPhone } from '@/helpers';
-  import { FetchError } from 'ofetch';
-  import { useNotifyStore } from '@/stores/notify';
 
   const props = defineProps<{
-    showed: boolean,
+    role: ShopperRole,
     id?: number,
-    type?: 'flat' | 'estate',
+    type?: NonNullable<CheckClientBody['object_type']>,
     finishAction?: 'to-clients' | 'close',
   }>();
 
-  const store = useCheckClient();
-  const notify = useNotifyStore();
+  const showed = defineModel<boolean>('showed', { required: true });
+  const { form, clientMsg, check, reset } = useCheckClient(props.role);
 
-  defineEmits<{
-    (event: 'update:showed', val: boolean): void,
-    (event: 'finish'): void,
+  const emit = defineEmits<{
+    (event: 'success'): void,
   }>();
-
-  const showed = useSyncProps(props, 'showed');
 
   const relOptions = [
     { value: 'sibling', label: 'брат/сестра - брат/сестра' } as const,
@@ -189,21 +183,19 @@
   ];
 
   const currentRel = computed(() => {
-    if(!store.form.relationship_type) return null;
-    return relOptions.filter(rel => store.form.relationship_type === rel.value)[0] ?? null;
+    return relOptions.find(rel => form.relationship_type === rel.value) ?? null;
   });
 
   function updateRel(value: typeof relOptions[number]) {
-    store.form.relationship_type = value.value;
+    form.relationship_type = value.value;
   }
 
   const currentFavorType = computed(() => {
-    if(!store.form.favor_type) return null;
-    return favorTypeOptions.filter(type => store.form.favor_type === type.value)[0] ?? null;
+    return favorTypeOptions.find(type => form.favor_type === type.value) ?? null;
   });
 
   function updateFavorType(value: typeof favorTypeOptions[number]) {
-    store.form.favor_type = value.value;
+    form.favor_type = value.value;
   }
 
   function selectProps<T extends { label: string, value: string }>(options: T[]) {
@@ -246,57 +238,10 @@
     { method: 'POST', body, immediate: false, watch: false }
   );
 
-  const clientMsg = ref({
-    text: '',
-    type: 'error' as 'error' | 'success'
-  });
-
-  const onSubmit: SubmissionHandler = async function(_, ctx) {
-    try {
-      clientMsg.value = { text: '', type: 'error' };
-      const res = await store.createClient({
-        ...store.form,
-        backup_phone: cleanPhone(store.form.backup_phone),
-        consumer_phone: cleanPhone(store.form.consumer_phone),
-        object_id: props.id ?? null,
-        object_type: props.type ?? null,
-        comment: store.form.comment,
-      });
-
-      if(res.status === 200) {
-        clientMsg.value = {
-          text: `Номер ${store.form.consumer_phone} к вам уже привзян`,
-          type: 'success',
-        }
-      } else if(res.status === 201) {
-        clientMsg.value = {
-          text: `Номер ${store.form.consumer_phone} успешно привязан`,
-          type: 'success',
-        }
-      }
-    } catch(e) {
-      if(e instanceof FetchError) {
-        if(e.status === 422 && e.data.errors) {
-          ctx.setErrors(e.data.errors);
-        } else if(e.status === 409) {
-          clientMsg.value = {
-            text: `На номер ${store.form.consumer_phone} зарегистрировано агентство или агент`,
-            type: 'error',
-          }
-        } else if(e.status === 423) {
-          clientMsg.value = {
-            text: `Клиент с номером ${store.form.consumer_phone} занят другим агентом`,
-            type: 'error'
-          }
-        } else if(e.data.reason || e.data.message) {
-          notify.create({ type: 'error', message: e.data.reason || e.data.message });
-        }
-        else {
-          notify.create({ type: 'error', message: 'Произошла ошибка на сервере' });
-        }
-      }
-    }
-  }
+  const onSubmit: SubmissionHandler = async (_, { setErrors }) => {
+    const success = await check({ object_id: props.id ?? null, object_type: props.type ?? null }, setErrors);
+    if(success) emit('success');
+  };
 
   watch([
     () => props.id,
@@ -308,20 +253,13 @@
     }
   }, { immediate: true });
 
-  function reset() {
-    store.clearForm();
-    clientMsg.value = { text: '', type: 'error' };
-  }
-
   watch(showed, (val) => {
     if(!val) {
       reset();
     }
   });
 
-  onUnmounted(() => {
-    reset();
-  })
+  onUnmounted(reset);
 </script>
 
 <style scoped lang="scss">

@@ -7,4 +7,7 @@ export default defineNuxtRouteMiddleware((to) => {
     authStore.openPopup = true;
     return abortNavigation();
   }
+  if(to.meta.userType && to.meta.userType !== authStore.userType) {
+    return navigateTo(`/lk/${authStore.userType}`);
+  }
 })

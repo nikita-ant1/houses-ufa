@@ -3,16 +3,48 @@ import type { Town } from '@/types/estate/town';
 import type { ParkingOne } from '@/types/estate/parking';
 import type { PlaceOne } from '@/types/estate/place';
 import type { Offer } from '@/types/credit';
+import type { ResponseSimple } from '@/types/response';
 
-export type ClientResponse = {
-  data: Array<Data & ObjectResponse>;
+export type ShopperRole = 'b2t' | 'b2y';
+
+export default function createShoppers(appFetch: typeof $fetch, role: ShopperRole) {
+  const path = `${role}/shoppers`;
+
+  return {
+    list() {
+      return appFetch<ResponseSimple<ClientListItem[]>>(path, {
+        headers: { Accept: 'application/json' },
+      });
+    },
+    check(body: CheckClientBody) {
+      return appFetch.raw(path, {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body,
+      });
+    },
+  };
 }
 
-export type Data = {
+export interface CheckClientBody {
+  backup_full_name: string;
+  backup_phone: string;
+  consumer_full_name: string;
+  consumer_phone: string;
+  object_id: number | null;
+  object_type: 'estate' | 'flat' | null;
+  relationship_type: 'sibling' | 'child' | 'daughter-in-law' | 'spouse' | 'nephew' | 'son-in-law' | 'grandchild';
+  comment: string;
+  favor_type: '1' | '2' | '3' | null;
+  chosen_meeting_date_option: string;
+  manager_communication_consent: boolean;
+}
+
+export type ClientListItem = {
   id:          number;
   consumer:    Consumer;
   bargains: BargainItem[];
-};
+} & ObjectResponse;
 
 export interface BargainItem {
   id: number;

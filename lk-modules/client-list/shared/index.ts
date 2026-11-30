@@ -1,5 +1,5 @@
 import { getRoomsCount } from '@/plugins/rooms-count';
-import type { ObjectResponse } from '../types';
+import type { ObjectResponse } from '@/repositories/lk/shoppers';
 
 export function getObjectName(item: ObjectResponse) {
   if(item.object === null) return '-';

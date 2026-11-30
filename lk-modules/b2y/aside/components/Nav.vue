@@ -20,6 +20,11 @@
       to: '/lk/b2y/objects',
     },
     {
+      label: 'Клиенты',
+      icon: 'handshake',
+      to: '/lk/b2y/clients',
+    },
+    {
       label: 'Акции',
       icon: 'gift',
       to: '/lk/b2y/promotions',

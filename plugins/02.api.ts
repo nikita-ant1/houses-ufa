@@ -2,6 +2,7 @@ import createMarketingRepo from '@/repositories/marketing';
 import createPressCenterRepo from '@/repositories/press-center';
 import createPurchaseRepo from '@/repositories/purchase';
 import createRepoB2t from './lk-parts/b2t';
+import createRepoB2y from './lk-parts/b2y';
 import createRepoTowns from './estate-parts/towns';
 
 export default defineNuxtPlugin({
@@ -12,6 +13,7 @@ export default defineNuxtPlugin({
     const marketing = createMarketingRepo(appFetch);
     const pressCenter = createPressCenterRepo(appFetch);
     const b2t = createRepoB2t(appFetch);
+    const b2y = createRepoB2y(appFetch);
     const towns = createRepoTowns(appFetch);
     const purchase = createPurchaseRepo(appFetch);
 
@@ -21,6 +23,7 @@ export default defineNuxtPlugin({
           marketing,
           pressCenter,
           b2t,
+          b2y,
           towns,
           purchase,
         },

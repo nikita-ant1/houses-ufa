@@ -24,6 +24,7 @@
     <CheckClient
       v-if="store.currentId && store.currentType"
       v-model:showed="store.showedCheckClient"
+      role="b2t"
       :id="store.currentId"
       :type="store.currentType"
     />
@@ -34,15 +35,13 @@
   import EmptyList from './components/EmptyList.vue';
   import FlatItem from './components/FlatItem.vue';
   import TownItem from './components/TownItem.vue';
-  import CheckClient from '@/lk-modules/b2t/check-client/index.vue';
-  import { useCheckClient } from '@/lk-modules/b2t/check-client/store';
+  import CheckClient from '@/lk-modules/check-client/index.vue';
   import { useDataFetch } from '@/composables/useDataFetch';
   import { type Flat } from '@/types/estate/flat';
   import { type Town } from '@/types/estate/town';
   import { useFavList } from './store';
 
   const store = useFavList();
-  const form = useCheckClient();
 
   const { data: flatResponse, pending: flatLoading } = useDataFetch<{ data: Flat[] }>('favorites/flats');
   const { data: townResponse, pending: townLoading } = useDataFetch<{ data: Town[] }>('favorites/estates');

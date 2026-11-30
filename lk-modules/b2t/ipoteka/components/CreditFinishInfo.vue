@@ -36,7 +36,7 @@
 
 <script setup lang="ts">
   import { useCreditProgramCalc } from '@/lk-modules/credit-program-list/store';
-  import OfferItem from './OfferItem.vue';
+  import OfferItem from '@/lk-modules/credit-program-list/components/OfferItem.vue';
 
   const store = useCreditProgramCalc();
 </script>

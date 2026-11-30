@@ -47,8 +47,8 @@
 </template>
 
 <script setup lang="ts">
-  import type { CreditItem } from '../types';
-  import OfferItem from '@/lk-modules/b2t/ipoteka/components/OfferItem.vue';
+  import type { CreditItem } from '@/repositories/lk/shoppers';
+  import OfferItem from '@/lk-modules/credit-program-list/components/OfferItem.vue';
 
   defineProps<{
     item: CreditItem,

@@ -20,7 +20,7 @@
 
 <script setup lang="ts">
   import { getObjectName, getObjectLink } from '../shared';
-  import type { Booking } from '../types';
+  import type { Booking } from '@/repositories/lk/shoppers';
 
   defineProps<{
     item: Booking,

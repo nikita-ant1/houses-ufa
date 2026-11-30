@@ -44,7 +44,7 @@
 </template>
 
 <script setup lang="ts">
-  import type { BargainItem } from '../types';
+  import type { BargainItem } from '@/repositories/lk/shoppers';
   import { getRoomsCount } from '@/plugins/rooms-count';
 
   defineProps<{
