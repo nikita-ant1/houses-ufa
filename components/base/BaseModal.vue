@@ -23,6 +23,10 @@
   </Teleport>
 </template>
 
+<script lang="ts">
+const scrollLocks = new Set<object>()
+</script>
+
 <script setup lang="ts">
 interface Props {
   modelValue?: boolean
@@ -33,6 +37,7 @@ defineOptions({
   inheritAttrs: false,
 })
 const disallowScrollClass = 'tw-overflow-hidden'
+const scrollLock = {}
 
 const props = withDefaults(defineProps<Props>(), {
   modelValue: true,
@@ -86,17 +91,14 @@ function hide() {
 
 function scrollOff() {
   if (process.server) return
-  const body = document.body
-  if (!body.classList.contains(disallowScrollClass)) {
-    body.classList.add(disallowScrollClass)
-  }
+  scrollLocks.add(scrollLock)
+  document.body.classList.add(disallowScrollClass)
 }
 
 function scrollOn() {
-  if (process.server) return
-  const body = document.body
-  if (body.classList.contains(disallowScrollClass)) {
-    body.classList.remove(disallowScrollClass)
+  if (process.server || !scrollLocks.delete(scrollLock)) return
+  if (scrollLocks.size === 0) {
+    document.body.classList.remove(disallowScrollClass)
   }
 }
 

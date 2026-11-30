@@ -33,6 +33,8 @@
 
   const data = computed(() => stat.value?.data ?? null);
 
+  defineExpose({ refresh: showStat });
+
   showStat();
 </script>
 

@@ -1,5 +1,5 @@
 <template>
-  <BaseSkeleton v-if="profile.loadingProfile" class="tw-h-[200px] tw-rounded-2xl tw-w-full" />
+  <BaseSkeleton v-if="loading" class="tw-h-[200px] tw-rounded-2xl tw-w-full" />
   <div v-else-if="data" class="personal-data">
     <h1 class="personal-data__title">Профиль</h1>
     <p class="personal-data__fio">{{ data.full_name }}</p>
@@ -10,6 +10,14 @@
           <p class="personal-data__value">
             {{ data.agency.legal_name }}
           </p>
+          <BaseButton
+            class="personal-data__edit"
+            theme="transparent"
+            padding-classes="tw-py-1"
+            @click="emit('edit-agency')"
+          >
+            Изменить
+          </BaseButton>
         </div>
         <div class="personal-data__item">
           <p class="personal-data__label">Телефон</p>
@@ -23,7 +31,7 @@
             {{ data.email }}
           </p>
         </div>
-        <div class="personal-data__item">
+        <div v-if="data.birthday" class="personal-data__item">
           <p class="personal-data__label">Дата рождения</p>
           <p class="personal-data__value">
             {{ $formatDate(data.birthday) }}
@@ -36,13 +44,16 @@
 </template>
 
 <script setup lang="ts">
-  import { useClientProfile } from '../store';
+  import type { AgentProfile } from '@/repositories/lk/b2t/profile';
 
-  const profile = useClientProfile();
+  defineProps<{
+    data?: AgentProfile,
+    loading: boolean,
+  }>();
 
-  const data = computed(() => {
-    return profile.profileData?.data;
-  });
+  const emit = defineEmits<{
+    (event: 'edit-agency'): void,
+  }>();
 </script>
 
 <style scoped lang="scss">
@@ -122,6 +133,10 @@
       font-size: 20px;
       line-height: 1.6;
       @apply tw-text-text00;
+    }
+
+    .personal-data__edit {
+      @apply tw-text-primary hover:tw-underline;
     }
   }
 </style>

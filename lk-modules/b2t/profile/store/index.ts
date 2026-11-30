@@ -1,22 +1,28 @@
 import { defineStore } from 'pinia';
-import { useDataFetch } from '@/composables/useDataFetch';
+import type { AgentProfile, AgencyItem } from '@/repositories/lk/b2t/profile';
 
 export const useClientProfile = defineStore('b2tClientProfile', () => {
-  const config = useRuntimeConfig();
+  const api = useNuxtApp().$api.b2t.profile;
 
   const {
     data: profileData,
     pending: loadingProfile,
-    execute: showProfile
-  } = useDataFetch<ProfileResponse>('b2t/profile', {
-    baseURL: config.public.rootApi,
+    error: profileError,
+    execute: showProfile,
+  } = useAsyncData('b2t-agent-profile', api.show, {
     immediate: false,
   });
+
+  function setProfile(data: AgentProfile) {
+    profileData.value = { data };
+  }
 
   return {
     profileData,
     loadingProfile,
+    profileError,
     showProfile,
+    setProfile,
   }
 });
 
@@ -24,14 +30,6 @@ export interface ProfileResponse {
   data: ProfileData;
 }
 
-export interface ProfileData {
-  birthday:  string;
-  cellphone: string;
-  email:     string;
-  full_name: string;
-  agency:    Agency;
-}
+export type ProfileData = AgentProfile;
 
-export interface Agency {
-  legal_name: string;
-}
+export type Agency = AgencyItem;
