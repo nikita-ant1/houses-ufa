@@ -1,6 +1,6 @@
 User-agent: *
+Allow: /
 Disallow: /*?cm_id
-Disallow: /*?erid
 Disallow: /*?PAGEN
 Disallow: /*?page
 Disallow: /*?%7Bsource_type%7D
@@ -15,7 +15,6 @@ Disallow: /*?keyword
 Disallow: /*?name
 Disallow: /*?marquiz_name
 Disallow: /*?disableGlobalInfoCollect
-Disallow: /*utm
 Disallow: /cottage-settlements/5
 Disallow: /ipoteka?back_url_admin
 Disallow: /*?page=support
@@ -35,18 +34,16 @@ Disallow: /apartments/1005/
 Disallow: /apartments/1677/
 Disallow: /apartments/1715/
 Disallow: /apartments/965/
-Disallow: /apartments/965/
 Disallow: /apartments/986/
 Disallow: /articles/taunkhaus-ili-kottedzh2/
 Disallow: /articles/test1/
-Disallow: /*?etext
 Disallow: /gotovye-kottegi/
 Disallow: /dokumentatsiya/
 Disallow: /docs/
 Disallow: /kak-kupit
 Disallow: /kommercheskaya-nedvizhimost/
 Disallow: /location-of-cottage-villages/
-Disallow: /lk/
+Disallow: /lk
 Disallow: /novosti/
 Disallow: /novostroyki-ufy-zhilye-kompleksy/
 Disallow: /o-kompanii/fotogalereya/
@@ -55,12 +52,9 @@ Disallow: /o-kompanii/smi-o-nas/
 Disallow: /podbor-kvartiry/
 Disallow: /proekty-kottedzhey-ufa/
 Disallow: /proekty-kottedzhey-cefei/
-Disallow: /tenders
-Disallow: /search-areas
 Disallow: /favorites
 Disallow: /school-of-buyers/
 Disallow: /upload/iblock/*/*.pdf
 Disallow: /vse-kottedzhnye-poselki/
 Allow: /docs/sogl.pdf
-
-Sitemap: https://gkufa.ru/sitemap.xml
+Clean-param: utm_source&utm_medium&utm_campaign&utm_content&utm_term&utm_id&utm_referrer&gclid&yclid&fbclid&erid

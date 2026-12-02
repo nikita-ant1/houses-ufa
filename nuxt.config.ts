@@ -16,6 +16,7 @@ function definePublicConfig() {
   const host = 'https://admin.gkufa.ru/';
   return {
     host,
+    siteUrl: '',
     baseURL: host + 'api/lobby/',
     rootApi: host + 'api/',
     captchaClientKey: '',
