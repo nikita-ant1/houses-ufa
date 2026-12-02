@@ -12,21 +12,11 @@
         <BaseIcon name="close" class="tw-w-6 tw-h-6" />
       </button>
     </div>
-    <div class="tw-flex tw-gap-4">
-      <ProgressLine
-        v-for="(_, index) in lengthSteps"
-        :class="{ active: index === currentStep || currentStep > index }"
-      />
-    </div>
   </div>
 </template>
 <script setup lang="ts">
 import { storeToRefs } from 'pinia'
 import { useAuthStore } from '~/stores/auth'
-const props = defineProps<{
-  lengthSteps: number
-  currentStep: number | string
-}>()
 const authStore = useAuthStore()
 const { openPopup } = storeToRefs(authStore)
 </script>
