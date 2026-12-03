@@ -3,6 +3,8 @@
 .nuxt
 .nitro
 .cache
+/.data/sitemap.json
+/.data/sitemap.json.*.tmp
 dist
 
 # Node dependencies

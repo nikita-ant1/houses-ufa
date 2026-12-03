@@ -5,22 +5,17 @@ import type { Project } from '@/types/estate/project';
 import type { PromotionListItem } from '@/types/promotions';
 import type { Response, ResponseSimple } from '@/types/response';
 
-const PAGE_BATCH_SIZE = 4;
+export type SitemapFetch = <T>(path: string, query?: Record<string, string | number>) => Promise<T>;
 
-export default function(appFetch: typeof $fetch) {
+export default function(appFetch: SitemapFetch) {
   async function fetchAll<T extends { id: number }>(path: string, query: Record<string, string> = {}) {
     function fetchPage(page: number) {
-      return appFetch<Response<T[]>>(path, { query: { ...query, page, per_page: 50 } });
+      return appFetch<Response<T[]>>(path, { ...query, page, per_page: 50 });
     }
 
     const first = await fetchPage(1);
-    const items = [...first.data];
-
-    for (let page = 2; page <= first.meta.last_page; page += PAGE_BATCH_SIZE) {
-      const count = Math.min(PAGE_BATCH_SIZE, first.meta.last_page - page + 1);
-      const pages = await Promise.all(Array.from({ length: count }, (_, index) => fetchPage(page + index)));
-      for (const result of pages) items.push(...result.data);
-    }
+    const remaining = await Promise.all(Array.from({ length: first.meta.last_page - 1 }, (_, index) => fetchPage(index + 2)));
+    const items = [first, ...remaining].flatMap(({ data }) => data);
 
     if (items.length !== first.meta.total || new Set(items.map(({ id }) => id)).size !== items.length) {
       throw new Error(`Incomplete sitemap source: ${path}`);
