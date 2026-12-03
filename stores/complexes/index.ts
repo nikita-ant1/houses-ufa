@@ -1,6 +1,7 @@
 import { defineStore } from 'pinia';
 import { useDataFetch } from '@/composables/useDataFetch';
 import type { Image } from '@/types/share';
+import type { EstateIdentity } from '@/types/estate/estate-identity';
 
 const useComplexesStore = defineStore('complexesStore', () => {
   const { data: complexes, pending: loading, error, execute: show } = useDataFetch<ComplexesResponse>('estate/complexes', {
@@ -29,8 +30,7 @@ export interface ComplexesResponse {
   data: ComplexItem[]
 }
 
-export interface ComplexItem {
-  id: number,
+export interface ComplexItem extends EstateIdentity {
   is_in_city: boolean,
   name: string,
   latitude: string,

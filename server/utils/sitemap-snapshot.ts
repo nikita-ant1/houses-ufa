@@ -3,6 +3,7 @@ import { mkdir, readFile, rename, unlink, writeFile } from 'node:fs/promises';
 import { dirname } from 'node:path';
 import useRouteRules from '../../config-parts/useRouteRules';
 import createSitemapRepository, { type SitemapFetch } from '../../repositories/sitemap';
+import { getEstatePath } from '../../utils/estate-paths';
 import { createSitemapRequestQueue } from './sitemap-requests';
 
 const REFRESH_INTERVAL_MS = 12 * 60 * 60 * 1000;
@@ -34,11 +35,6 @@ interface SitemapSnapshot {
   modifiedAt: string;
 }
 
-interface EstateSlugs {
-  complexes: Record<number, string>;
-  towns: Record<number, string>;
-}
-
 function posterPath(link: string | null, base: URL) {
   return link ? new URL(link, base).pathname.replace(/\/+$/, '') : '';
 }
@@ -47,19 +43,17 @@ function canonicalPath(path: string) {
   return ROUTE_RULES[path]?.redirect?.to ?? path;
 }
 
-async function collectSitemap(rootApi: string, seoBase: string): Promise<SitemapSnapshot> {
+async function collectSitemap(rootApi: string): Promise<SitemapSnapshot> {
   const queue = createSitemapRequestQueue();
-  function fetchFrom(baseURL: string): SitemapFetch {
-    return (path, query) => queue.request(() => $fetch(path, {
-      baseURL,
-      query,
-      retry: false,
-      signal: AbortSignal.timeout(10_000),
-    }));
-  }
+  const fetch: SitemapFetch = (path, query) => queue.request(() => $fetch(path, {
+    baseURL: rootApi,
+    query,
+    retry: false,
+    signal: AbortSignal.timeout(10_000),
+  }));
 
-  const api = createSitemapRepository(fetchFrom(rootApi));
-  const [flats, articles, projects, promotions, complexes, towns, posters, slugs] = await Promise.all([
+  const api = createSitemapRepository(fetch);
+  const [flats, articles, projects, promotions, complexes, towns, posters] = await Promise.all([
     api.flats(),
     api.articles(),
     api.projects(),
@@ -67,30 +61,23 @@ async function collectSitemap(rootApi: string, seoBase: string): Promise<Sitemap
     api.complexes(),
     api.towns(),
     api.posters(),
-    fetchFrom(seoBase)<EstateSlugs>('slugs.json'),
   ]).catch((error: unknown) => {
     queue.stop(error);
     throw error;
   });
 
   const listedEstates = [
-    ...complexes.map(({ id }) => `/complexes/${encodeURIComponent(slugs.complexes[id] ?? id)}`),
-    ...towns.map(({ id }) => `/cottage-settlements/${encodeURIComponent(slugs.towns[id] ?? id)}`),
+    ...complexes.map(complex => getEstatePath('complexes', complex)),
+    ...towns.map(town => getEstatePath('towns', town)),
   ];
-  const knownEstatePaths = new Set([
-    ...listedEstates,
-    ...Object.values(slugs.complexes).map(slug => `/complexes/${encodeURIComponent(slug)}`),
-    ...Object.values(slugs.towns).map(slug => `/cottage-settlements/${encodeURIComponent(slug)}`),
-  ].map(canonicalPath));
+  const progressSlugs = new Set([
+    ...complexes.filter(({ slug }) => slug).map(({ slug }) => `/progress/complexes/${encodeURIComponent(slug!)}`),
+    ...towns.filter(({ slug }) => slug).map(({ slug }) => `/progress/towns/${encodeURIComponent(slug!)}`),
+  ]);
   const posterBase = new URL('/', rootApi);
-  const posterPaths = posters.flatMap(({ url, build_feed_url }) => {
-    const estate = canonicalPath(posterPath(url, posterBase));
-    const progress = posterPath(build_feed_url, posterBase);
-    return [
-      ...(knownEstatePaths.has(estate) ? [estate] : []),
-      ...(/^\/progress\/(complexes|towns)\/\d+$/.test(progress) ? [progress] : []),
-    ];
-  });
+  const progressPaths = posters
+    .map(({ build_feed_url }) => posterPath(build_feed_url, posterBase))
+    .filter(path => /^\/progress\/(complexes|towns)\/\d+$/.test(path) || progressSlugs.has(path));
   const paths = [
     ...STATIC_PATHS,
     ...flats.filter(({ status }) => status === 'for_sale').map(({ id }) => `/apartments/${id}`),
@@ -98,7 +85,7 @@ async function collectSitemap(rootApi: string, seoBase: string): Promise<Sitemap
     ...projects.map(({ id }) => `/projects/${id}`),
     ...promotions.map(({ slug }) => `/promotions/${encodeURIComponent(slug)}`),
     ...listedEstates,
-    ...posterPaths,
+    ...progressPaths,
   ];
 
   return {
@@ -107,8 +94,8 @@ async function collectSitemap(rootApi: string, seoBase: string): Promise<Sitemap
   };
 }
 
-async function writeSnapshot(file: string, rootApi: string, seoBase: string) {
-  const sitemap = await collectSitemap(rootApi, seoBase);
+async function writeSnapshot(file: string, rootApi: string) {
+  const sitemap = await collectSitemap(rootApi);
 
   // Rename within the same directory so readers see a complete version.
   await mkdir(dirname(file), { recursive: true });
@@ -133,7 +120,7 @@ async function readSnapshot(file: string): Promise<SitemapSnapshot | null> {
   }
 }
 
-export async function getSitemapSnapshot(file: string, rootApi: string, seoBase: string) {
+export async function getSitemapSnapshot(file: string, rootApi: string) {
   if (!currentSnapshot) {
     const savedSnapshot = await readSnapshot(file);
     currentSnapshot ??= savedSnapshot;
@@ -143,7 +130,7 @@ export async function getSitemapSnapshot(file: string, rootApi: string, seoBase:
 
   if (!refreshing && Date.now() >= Math.max(retryAfter, expiresAt)) {
     refreshing = true;
-    void writeSnapshot(file, rootApi, seoBase).then((updated) => {
+    void writeSnapshot(file, rootApi).then((updated) => {
       currentSnapshot = updated;
     }).catch((error: unknown) => {
       retryAfter = Date.now() + RETRY_DELAY_MS;

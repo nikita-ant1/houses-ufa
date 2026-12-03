@@ -9,7 +9,7 @@
       <div class="section__top">
         <h2 class="section__title">Ход строительства</h2>
       </div>
-      <ComplexProgress :complex-id="complexOneStore.complexId!" />
+      <ComplexProgress :complex-id="complex.id" />
     </div>
   </section>
 </template>
@@ -22,33 +22,25 @@
 
   useCanonical();
 
-  const route = useRoute();
-
+  const api = useNuxtApp().$api;
   const bread = useBreadcrumbsStore();
-
   const complexOneStore = useComplexOne();
+  const details = useEstateDetails('complexes', api.complexes.show);
+  const complex = useDataOrFail(await details.request);
 
-  await useAsyncData(() => {
-    complexOneStore.complexId = parseInt(route.params.id as string);
-    return complexOneStore.showOne();
-  }, {
-    watch: [
-      () => route.params.id,
-    ],
-  });
-
-  watch(() => complexOneStore.complex, (complex) => {
-    if(complex) {
-      bread.set([
-        { label: 'Главная', to: '/' },
-        { label: 'Ход строительства', to: { name: 'progress' } },
-        { label: complex.data.name } ]);
-    }
-  }, { immediate: true });
+  if (details.isCurrent()) {
+    complexOneStore.complex = { data: complex.value };
+    complexOneStore.houses = null;
+    bread.set([
+      { label: 'Главная', to: '/' },
+      { label: 'Ход строительства', to: { name: 'progress' } },
+      { label: complex.value.name },
+    ]);
+  }
 
   useSeoMeta({
-    title: () => 'Ход строительства | ' + complexOneStore.complex?.data.name,
-    description: () => 'Ход строительства ' + complexOneStore.complex?.data.name,
+    title: () => 'Ход строительства | ' + complex.value.name,
+    description: () => 'Ход строительства ' + complex.value.name,
     keywords: 'Онлайн камеры, ход строительства, жилой комплекс',
   });
 </script>

@@ -107,7 +107,7 @@
 
 <script setup lang="ts">
   import { useFilterList } from '../store/filter-list';
-  import type { House, Entrance } from '@/stores/pages/complex-one';
+  import type { House, Entrance } from '@/repositories/complexes';
   import PriceType from './PriceType.vue';
   import { Form } from 'vee-validate';
 

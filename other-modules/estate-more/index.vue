@@ -4,12 +4,16 @@
   </div>
 </template>
 <script lang="ts" setup>
-import { PosterItem } from '@/other-modules/estate-list-grid/types';
+import type { PosterItem } from '@/other-modules/estate-list-grid/types';
+import type { EstateIdentity } from '@/types/estate/estate-identity';
+import { resolveEstateIdentifier } from '@/seo/legacy-estate-ids';
+import { getEstatePathIdentifier } from '@/utils/estate-paths';
 import Item from '@/other-modules/estate-list-grid/components/Item.vue';
 
 const props = defineProps<{
-  slug: string,
+  town: EstateIdentity,
 }>();
+const origin = useRequestURL().origin;
 
 const res = await useAppFetch<{ data: PosterItem[] }>('lobby/marketing/posters', {
   params: {
@@ -19,7 +23,19 @@ const res = await useAppFetch<{ data: PosterItem[] }>('lobby/marketing/posters',
 
 const posters = useDataOrFail(res);
 
-const list = computed(() => posters.value.data.filter(poster => `${poster.url}/`.indexOf('/' + props.slug + '/') === -1));
+const list = computed(() => posters.value.data.filter(poster => !isCurrentTown(poster.url)));
+
+function isCurrentTown(url: string) {
+  try {
+    const slug = getEstatePathIdentifier('towns', new URL(url, origin).pathname);
+    if (!slug) return false;
+
+    return slug === props.town.slug
+      || String(resolveEstateIdentifier('towns', slug)) === String(props.town.id);
+  } catch {
+    return false;
+  }
+}
 </script>
 <style scoped lang="scss">
 .estate-more {

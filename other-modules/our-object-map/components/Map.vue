@@ -68,9 +68,7 @@
   function initPlacemarkEvents(data) {
     data.geoObject.events
       .add('click', function () {
-        const id = data.geoObject.properties.get('id');
-        const type = data.geoObject.properties.get('type');
-        showObject(id, type);
+        router.push({ path: data.geoObject.properties.get('path') });
       })
       .add('mouseenter', function () {
         this.isActive = true;
@@ -80,11 +78,6 @@
         this.isActive = false;
         this.rebuild();
       }, this);
-  }
-
-  function showObject(id: number, type: 'town' | 'complex') {
-    const path = type === 'complex' ? '/complexes/' : '/cottage-settlements/';
-    router.push({ path: path + id });
   }
 
   function appendPlacemarks(map: any) {
@@ -101,8 +94,7 @@
         imgSrc: location.sight_picture?.url,
         name: location.name,
         location: location.location,
-        id: location.id,
-        type: location.type,
+        path: location.path,
       },
       {
         iconLayout: 'ourObjects#locationLayout',

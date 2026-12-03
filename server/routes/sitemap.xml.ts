@@ -14,7 +14,7 @@ function escapeXml(value: string) {
 export default defineEventHandler(async (event) => {
   const origin = getSiteOrigin(event);
   const { sitemapFile, public: { rootApi } } = useRuntimeConfig(event);
-  const sitemap = await getSitemapSnapshot(sitemapFile, rootApi, useAppConfig(event).seoBase);
+  const sitemap = await getSitemapSnapshot(sitemapFile, rootApi);
   if (!sitemap) {
     setResponseStatus(event, 503);
     setHeader(event, 'Content-Type', 'text/plain; charset=utf-8');

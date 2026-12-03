@@ -45,9 +45,9 @@
 
   type NumOrNull = number | null;
 
+  const props = defineProps<{ townId: number }>();
   const formModule = useForm();
   const router = useRouter();
-  const route = useRoute();
 
   const square = computed<[NumOrNull, NumOrNull] | null>(() => {
     return [formModule.form.area_min, formModule.form.area_max];
@@ -81,7 +81,7 @@
       path: '/main-filter',
       query: Object.assign({
         filterType: 'towns',
-        object_id: +route.params.id,
+        object_id: props.townId,
       }, formModule.query.value),
     });
   };

@@ -1,4 +1,5 @@
 import type { Image } from '../share';
+import type { EstateIdentity } from './estate-identity';
 
 export interface About {
   id:              number;
@@ -42,8 +43,7 @@ export interface Shop {
 }
 
 
-export interface EstateCard  {
-  id:                 number;
+export interface EstateCard extends EstateIdentity {
   location:           string;
   marketing_tag:      null;
   name:               string;

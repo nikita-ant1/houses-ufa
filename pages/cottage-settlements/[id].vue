@@ -1,127 +1,129 @@
 <template>
-  <div class="section">
-    <div class="wrapper">
-      <TownHeader />
+  <template v-if="showDetails">
+    <div class="section">
+      <div class="wrapper">
+        <TownHeader />
+      </div>
     </div>
-  </div>
-  <section class="section">
-    <div class="wrapper">
-      <Banner :townId="townOne.townId!" />
-    </div>
-  </section>
-  <section class="section">
-    <div class="wrapper">
-      <TownFilter />
-    </div>
-  </section>
+    <section class="section">
+      <div class="wrapper">
+        <Banner :townId="town.id" />
+      </div>
+    </section>
+    <section class="section">
+      <div class="wrapper">
+        <TownFilter :town-id="town.id" />
+      </div>
+    </section>
 
-  <EstateSaleList class="section" />
+    <EstateSaleList class="section" />
 
-  <section class="section">
-    <div class="wrapper">
-      <TownAbout />
-    </div>
-  </section>
-  <TransportAccessibility v-if="townOne.town" :townSlug="townSlug" :town="townOne.town.data"  />
-  <section class="section">
-    <div class="wrapper">
-      <div class="section__top">
-        <h2 class="section__title">
-          Генплан коттеджного посёлка {{ townOne.town?.data.name }}
-        </h2>
+    <section class="section">
+      <div class="wrapper">
+        <TownAbout />
       </div>
-      <TownGenplan :townId="townOne.townId!" />
-    </div>
-  </section>
+    </section>
+    <TransportAccessibility :town="town" />
+    <section class="section">
+      <div class="wrapper">
+        <div class="section__top">
+          <h2 class="section__title">
+            Генплан коттеджного посёлка {{ town.name }}
+          </h2>
+        </div>
+        <TownGenplan :townId="town.id" />
+      </div>
+    </section>
 
-  <section class="section">
-    <div class="wrapper">
-      <div class="section__top">
-        <h2 class="section__title">Разнообразие преимуществ</h2>
+    <section class="section">
+      <div class="wrapper">
+        <div class="section__top">
+          <h2 class="section__title">Разнообразие преимуществ</h2>
+        </div>
+        <TownAdvantages :townId="town.id" />
       </div>
-      <TownAdvantages :townId="townOne.townId!" />
-    </div>
-  </section>
-  <section class="section">
-    <div class="wrapper">
-      <div class="section__top">
-        <h2 class="section__title">Инфраструктура</h2>
+    </section>
+    <section class="section">
+      <div class="wrapper">
+        <div class="section__top">
+          <h2 class="section__title">Инфраструктура</h2>
+        </div>
+        <TownLocations :townId="town.id" />
       </div>
-      <TownLocations :townId="townOne.townId!" />
-    </div>
-  </section>
-  <section class="section">
-    <div class="wrapper">
-      <div class="section__top">
-        <h2 class="section__title">Проекты домов</h2>
+    </section>
+    <section class="section">
+      <div class="wrapper">
+        <div class="section__top">
+          <h2 class="section__title">Проекты домов</h2>
+        </div>
+        <ProjectList :townId="town.id" />
       </div>
-      <ProjectList :townId="townOne.townId!" />
-    </div>
-  </section>
-  <section class="section">
-    <div class="wrapper">
-      <div class="section__top">
-        <h2 class="section__title">Материалы</h2>
+    </section>
+    <section class="section">
+      <div class="wrapper">
+        <div class="section__top">
+          <h2 class="section__title">Материалы</h2>
+        </div>
+        <TownMaterials :townId="town.id" />
       </div>
-      <TownMaterials :townId="townOne.townId!" />
-    </div>
-  </section>
-  <section class="section">
-    <div class="wrapper">
-      <div class="section__top">
-        <h2 class="section__title">Технологии строительства</h2>
+    </section>
+    <section class="section">
+      <div class="wrapper">
+        <div class="section__top">
+          <h2 class="section__title">Технологии строительства</h2>
+        </div>
+        <HouseParts />
       </div>
-      <HouseParts />
-    </div>
-  </section>
-  <div class="section" v-if="townOne.town">
-    <div class="wrapper">
-      <Contacts :townCard="townOne.town.data" />
-    </div>
-  </div>
-  <section class="section" v-if="townOne.town && townOne.town.data.documents.length > 0">
-    <div class="wrapper">
-      <div class="section__top">
-        <h2 class="section__title">Документы</h2>
+    </section>
+    <div class="section">
+      <div class="wrapper">
+        <Contacts :townCard="town" />
       </div>
-      <Docs :documents="townOne.town.data.documents" />
     </div>
-  </section>
-  <section class="section">
-    <div class="wrapper">
-      <div class="section__top">
-        <h2 class="section__title">Как купить</h2>
+    <section class="section" v-if="town.documents.length > 0">
+      <div class="wrapper">
+        <div class="section__top">
+          <h2 class="section__title">Документы</h2>
+        </div>
+        <Docs :documents="town.documents" />
       </div>
-      <EstatePurchaseMethods />
-    </div>
-  </section>
+    </section>
+    <section class="section">
+      <div class="wrapper">
+        <div class="section__top">
+          <h2 class="section__title">Как купить</h2>
+        </div>
+        <EstatePurchaseMethods />
+      </div>
+    </section>
 
-  <TownBooklets :townId="townOne.townId!" />
+    <TownBooklets :townId="town.id" />
 
-  <section class="section">
-    <div class="wrapper">
-      <div class="section__top">
-        <h2 class="section__title">Ход строительства</h2>
+    <section class="section">
+      <div class="wrapper">
+        <div class="section__top">
+          <h2 class="section__title">Ход строительства</h2>
+        </div>
+        <TownProgress :complex-id="town.id" />
       </div>
-      <TownProgress :complex-id="townOne.townId!" />
-    </div>
-  </section>
+    </section>
 
-  <section class="section">
-    <div class="wrapper">
-      <QuestionForm />
-    </div>
-  </section>
-  <section class="section">
-    <div class="wrapper">
-      <div class="section__top">
-        <h2 class="section__title">
-          Откройте для себя еще больше коттеджей и таунхаусов
-        </h2>
+    <section class="section">
+      <div class="wrapper">
+        <QuestionForm />
       </div>
-      <EstateMore :slug="townSlug" />
-    </div>
-  </section>
+    </section>
+    <section class="section">
+      <div class="wrapper">
+        <div class="section__top">
+          <h2 class="section__title">
+            Откройте для себя еще больше коттеджей и таунхаусов
+          </h2>
+        </div>
+        <EstateMore :town="town" />
+      </div>
+    </section>
+  </template>
 </template>
 <script lang="ts" setup>
 import QuestionForm from '@/other-modules/question-form/index.vue'
@@ -147,41 +149,33 @@ import { useTownOne } from '@/stores/pages/town-one'
 import { useBreadcrumbsStore } from '@/stores/breadcrumbs'
 import { useEstateSaleList } from '@/other-modules/estate-sale-list/store';
 
-addTownsScript();
-
-onMounted(() => {
-  addTownsWidget();
-});
-
-onUnmounted(() => {
-  removeWidgets();
-});
-
-useCanonical()
-
-const route = useRoute()
-
+const api = useNuxtApp().$api
 const townOne = useTownOne()
 const bread = useBreadcrumbsStore()
-const saleList = useEstateSaleList();
+const saleList = useEstateSaleList()
+const details = useEstateDetails('towns', api.towns.show)
+const town = useDataOrFail(await details.request)
+const showDetails = details.isCurrent() && !(await details.redirect(town.value))
 
-onMounted(() => {
-  saleList.filterType = 'towns';
-});
+if (showDetails) {
+  const { id, name } = town.value
+  townOne.town = { data: town.value }
+  bread.set([
+    { label: 'Главная', to: '/' },
+    { label: name },
+  ])
 
-const townSlug = computed<string>(() => route.params.id as string)
+  useCanonical()
+  usePageMicro(`towns/slugs/${id}/local_business.json`)
+  usePageMicro(`towns/slugs/${id}/breadcrumbs.json`)
 
-townOne.setTownId(townSlug.value)
+  addTownsScript()
+  onMounted(() => {
+    saleList.filterType = 'towns'
+    addTownsWidget()
+  })
+  onUnmounted(removeWidgets)
 
-await useAsyncData(() => townOne.showOne())
-
-bread.set([
-  { label: 'Главная', to: '/' },
-  { label: townOne.town?.data.name ?? '' },
-])
-
-usePageMicro(`towns/slugs/${townOne.townId}/local_business.json`)
-usePageMicro(`towns/slugs/${townOne.townId}/breadcrumbs.json`)
-
-await usePageSeo(`towns/slugs/${townOne.townId}.json`)
+  await usePageSeo(`towns/slugs/${id}.json`)
+}
 </script>

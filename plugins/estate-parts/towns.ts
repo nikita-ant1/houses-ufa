@@ -1,4 +1,5 @@
 import createProjectsRepo from '@/repositories/towns/projects';
+import createTownDetailsRepo from '@/repositories/towns/details';
 
 
 export default function(appFetch: typeof $fetch) {
@@ -6,5 +7,6 @@ export default function(appFetch: typeof $fetch) {
 
   return {
     projects,
+    ...createTownDetailsRepo(appFetch),
   }
 }

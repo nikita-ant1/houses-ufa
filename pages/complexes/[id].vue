@@ -1,14 +1,5 @@
 <template>
-  <BaseWait :waiting="loadingComplex">
-    <template #loader>
-      <div class="wrapper tw-space-y-8">
-        <BaseSkeleton
-          class="tw-w-full tw-h-[300px]"
-          v-for="_i in 5"
-        />
-      </div>
-    </template>
-
+  <template v-if="showDetails">
     <section class="section">
       <div class="wrapper">
         <ComplexHeader />
@@ -29,7 +20,7 @@
 
     <section class="section">
       <div class="wrapper">
-        <ComplexAdvantages :complex-id="complexOneStore.complexId!" />
+        <ComplexAdvantages :complex-id="complex.id" />
       </div>
     </section>
 
@@ -38,16 +29,16 @@
         <div class="section__top">
           <h2 class="section__title">Расположение и инфраструктура</h2>
         </div>
-        <ComplexLocations :complex-id="complexOneStore.complexId!" />
+        <ComplexLocations :complex-id="complex.id" />
       </div>
     </section>
 
     <section class="section">
       <div class="wrapper">
         <div class="section__top">
-          <h2 class="section__title">Генплан жилого комплекса {{ complex?.name }}</h2>
+          <h2 class="section__title">Генплан жилого комплекса {{ complex.name }}</h2>
         </div>
-        <ComplexGenplan :complex-id="complexOneStore.complexId!" />
+        <ComplexGenplan :complex-id="complex.id" />
       </div>
     </section>
 
@@ -56,7 +47,7 @@
         <div class="section__top">
           <h2 class="section__title">Галерея</h2>
         </div>
-        <ComplexGallery :complex-id="complexOneStore.complexId!" />
+        <ComplexGallery :complex-id="complex.id" />
       </div>
     </section>
 
@@ -72,22 +63,22 @@
     <section class="section">
       <div class="wrapper">
         <div class="section__top">
-          <h2 class="section__title">Типы планировок в {{ complex?.name }}</h2>
+          <h2 class="section__title">Типы планировок в {{ complex.name }}</h2>
         </div>
-        <ComplexFlatGroups :complex-id="complexOneStore.complexId!" />
+        <ComplexFlatGroups :complex-id="complex.id" />
       </div>
     </section>
 
-    <ComplexDocs :complex-id="complexOneStore.complexId!" />
+    <ComplexDocs :complex-id="complex.id" />
 
-    <ComplexBooklets :complex-id="complexOneStore.complexId!" />
+    <ComplexBooklets :complex-id="complex.id" />
 
     <section class="section">
       <div class="wrapper">
         <div class="section__top">
           <h2 class="section__title">Ход строительства</h2>
         </div>
-        <ComplexProgress :complex-id="complexOneStore.complexId!" />
+        <ComplexProgress :complex-id="complex.id" />
       </div>
     </section>
 
@@ -96,7 +87,7 @@
         <QuestionForm />
       </div>
     </section>
-  </BaseWait>
+  </template>
 </template>
 <script lang="ts" setup>
 import ApartFilter from '@/other-modules/apart-filter/index.vue';
@@ -116,44 +107,32 @@ import { addComplexesWidget, removeWidgets, addComplexesScript } from '@/scripts
 import { useComplexOne } from '@/stores/pages/complex-one';
 import { useBreadcrumbsStore } from '@/stores/breadcrumbs';
 
-useCanonical();
-
+const api = useNuxtApp().$api;
 const bread = useBreadcrumbsStore();
-
 const complexOneStore = useComplexOne();
-const { setComplexId, showOne, showHouses } = complexOneStore;
+const details = useEstateDetails('complexes', api.complexes.show);
+const complex = useDataOrFail(await details.request);
+let showDetails = details.isCurrent() && !(await details.redirect(complex.value));
 
-const route = useRoute();
+if (showDetails) {
+  const { id } = complex.value;
+  const housesRequest = useAsyncData(`complexes:${id}:houses`, () => api.complexes.houses(id));
 
-const complexSlug = computed<string>(() => route.params.id as string);
-const complex = computed(() => complexOneStore.complex?.data ?? null);
-const loadingComplex = computed(() => complexOneStore.loadingComplex);
+  useCanonical();
+  usePageMicro(`complexes/slugs/${id}/local_business.json`);
+  usePageMicro(`complexes/slugs/${id}/breadcrumbs.json`);
+  await usePageSeo(`complexes/slugs/${id}.json`);
 
-setComplexId(complexSlug.value);
+  const { data: houses } = await housesRequest;
+  showDetails = details.isCurrent();
+  if (showDetails) {
+    complexOneStore.complex = { data: complex.value };
+    complexOneStore.houses = houses.value;
+    bread.set([ { label: 'Главная', to: '/' }, { label: complex.value.name } ]);
 
-usePageMicro(`complexes/slugs/${complexOneStore.complexId}/local_business.json`);
-usePageMicro(`complexes/slugs/${complexOneStore.complexId}/breadcrumbs.json`);
-
-await usePageSeo(`complexes/slugs/${complexOneStore.complexId}.json`);
-
-await useLazyAsyncData(() => {
-  return Promise.all([showOne(), showHouses()]);
-});
-
-
-watch(complex, () => {
-  if(complex.value) {
-    bread.set([ { label: 'Главная', to: '/' }, { label: complex.value?.name ?? '' } ]);
+    addComplexesScript();
+    onMounted(addComplexesWidget);
+    onUnmounted(removeWidgets);
   }
-}, { immediate: true });
-
-addComplexesScript();
-
-onMounted(() => {
-  addComplexesWidget();
-});
-
-onUnmounted(() => {
-  removeWidgets();
-});
+}
 </script>

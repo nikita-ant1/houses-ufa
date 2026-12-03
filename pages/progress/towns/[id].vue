@@ -9,7 +9,7 @@
       <div class="section__top">
         <h2 class="section__title">Ход строительства</h2>
       </div>
-      <TownProgress :complex-id="townOneStore.townId!" />
+      <TownProgress :complex-id="town.id" />
     </div>
   </section>
 </template>
@@ -22,33 +22,24 @@
 
   useCanonical();
 
-  const route = useRoute();
-
+  const api = useNuxtApp().$api;
   const bread = useBreadcrumbsStore();
-
   const townOneStore = useTownOne();
+  const details = useEstateDetails('towns', api.towns.show);
+  const town = useDataOrFail(await details.request);
 
-  await useAsyncData(() => {
-    townOneStore.townId = parseInt(route.params.id as string);
-    return townOneStore.showOne();
-  }, {
-    watch: [
-      () => route.params.id,
-    ],
-  });
-
-  watch(() => townOneStore.town, (town) => {
-    if(town) {
-      bread.set([
-        { label: 'Главная', to: '/' },
-        { label: 'Ход строительства', to: { name: 'progress' } },
-        { label: town.data.name } ]);
-    }
-  }, { immediate: true });
+  if (details.isCurrent()) {
+    townOneStore.town = { data: town.value };
+    bread.set([
+      { label: 'Главная', to: '/' },
+      { label: 'Ход строительства', to: { name: 'progress' } },
+      { label: town.value.name },
+    ]);
+  }
 
   useSeoMeta({
-    title: () => 'Ход строительства | ' + townOneStore.town?.data.name,
-    description: () => 'Ход строительства ' + townOneStore.town?.data.name,
+    title: () => 'Ход строительства | ' + town.value.name,
+    description: () => 'Ход строительства ' + town.value.name,
     keywords: 'Онлайн камеры, ход строительства, коттеджи и таунхаусы',
   });
 </script>

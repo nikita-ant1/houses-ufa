@@ -1,15 +1,10 @@
 import type { MenuItem } from '../../types';
+import type { EstateIdentity } from '@/types/estate/estate-identity';
+import { getEstatePath, type EstateType } from '@/utils/estate-paths';
 
-interface EstateOne {
-  id: number,
-  name: string,
-}
-
-export function estateToLink<T extends EstateOne>(item: T, path: string, slugs: Record<number, string> = {}): MenuItem {
-  const slug = slugs[item.id] ?? item.id;
-
+export function estateToLink(item: EstateIdentity & { name: string }, type: EstateType): MenuItem {
   return {
     label: item.name,
-    to: `${path}/${slug}`,
+    to: getEstatePath(type, item),
   }
 }

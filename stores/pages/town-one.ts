@@ -1,40 +1,10 @@
 import { defineStore } from 'pinia';
-import { useDataFetch } from '@/composables/useDataFetch';
 import type { EstateCard } from '@/types/estate/estate-card';
-import { useSlugsStore } from '@/stores/slugs';
+import type { ResponseSimple } from '@/types/response';
 
-const useTownOne = defineStore('townOne', () => {
-  const slugsStore = useSlugsStore();
+export const useTownOne = defineStore('townOne', () => {
+  const town = ref<ResponseSimple<EstateCard> | null>(null);
+  const townId = computed(() => town.value?.data.id ?? null);
 
-  const townId = ref<number | null>(null);
-
-  const showOneUrl = computed(() => `/estate/towns/${townId.value}`);
-
-  const { data: town, pending: loadingTown, execute: showOne } = useDataFetch<TownResponse>(showOneUrl, {
-    immediate: false,
-    watch: false,
-  });
-
-  function setTownId(slug: string | null) {
-    if(slug === null) {
-      townId.value = null;
-    } else {
-      const id = slugsStore.townSlugIds[slug];
-      townId.value = id ? parseInt(id) : parseInt(slug);
-    }
-  }
-
-  return {
-    town,
-    loadingTown,
-    townId,
-    showOne,
-    setTownId
-  }
+  return { town, townId };
 });
-
-export interface TownResponse {
-  data: EstateCard;
-}
-
-export { useTownOne };

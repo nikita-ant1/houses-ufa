@@ -14,7 +14,7 @@ function useFlatParams() {
   });
 
   function initHouse() {
-    filterParams.house_id = housesList.value?.[0].id ?? null;
+    filterParams.house_id = housesList.value?.[0]?.id ?? null;
   };
 
   watch(housesList, initHouse);

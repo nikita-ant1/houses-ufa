@@ -50,10 +50,9 @@
   import type { EstateCard } from '@/types/estate/estate-card';
 
   const props = defineProps<{
-    townSlug: string,
     town: EstateCard,
   }>();
 
-  const dataItem = computed(() => data[props.townSlug]);
+  const dataItem = computed(() => data[props.town.id]);
 </script>
 <style lang="scss" scoped></style>

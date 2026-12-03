@@ -10,6 +10,7 @@
   import { useTownsStore, type TownItem } from '@/stores/towns';
   import { useComplexesStore, type ComplexItem } from '@/stores/complexes';
   import { type Location } from './types';
+  import { getEstatePath, type EstateType } from '@/utils/estate-paths';
 
   const complexes = useComplexesStore();
   const towns = useTownsStore();
@@ -20,20 +21,19 @@
     const list: Location[] = [];
 
     _complexes.forEach(complex => {
-      list.push(getLocation(complex, 'complex'));
+      list.push(getLocation(complex, 'complexes'));
     });
 
     _towns.forEach(town => {
-      list.push(getLocation(town, 'town'));
+      list.push(getLocation(town, 'towns'));
     });
 
     return list;
   });
 
-  function getLocation(item: ComplexItem | TownItem, type: 'town' | 'complex'): Location {
+  function getLocation(item: ComplexItem | TownItem, type: EstateType): Location {
     return {
-      type,
-      id: item.id,
+      path: getEstatePath(type, item),
       name: item.name,
       latitude: item.latitude,
       longitude: item.longitude,

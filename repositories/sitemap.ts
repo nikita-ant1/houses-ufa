@@ -1,6 +1,7 @@
 import type { PosterItem } from '@/other-modules/estate-list-grid/types';
 import type { ArticleListItem } from '@/types/articles';
 import type { Flat } from '@/types/estate/flat';
+import type { EstateIdentity } from '@/types/estate/estate-identity';
 import type { Project } from '@/types/estate/project';
 import type { PromotionListItem } from '@/types/promotions';
 import type { Response, ResponseSimple } from '@/types/response';
@@ -34,8 +35,8 @@ export default function(appFetch: SitemapFetch) {
     articles: () => fetchAll<Pick<ArticleListItem, 'id' | 'slug'>>('lobby/press-center/articles'),
     projects: () => fetchAll<Pick<Project, 'id'>>('lobby/estate/estate-layouts'),
     promotions: () => fetchList<Pick<PromotionListItem, 'slug'>>('lobby/marketing/promotions'),
-    complexes: () => fetchList<{ id: number }>('lobby/estate/complexes'),
-    towns: () => fetchList<{ id: number }>('lobby/estate/towns'),
-    posters: () => fetchList<Pick<PosterItem, 'url' | 'build_feed_url'>>('lobby/marketing/posters'),
+    complexes: () => fetchList<EstateIdentity>('lobby/estate/complexes'),
+    towns: () => fetchList<EstateIdentity>('lobby/estate/towns'),
+    posters: () => fetchList<Pick<PosterItem, 'build_feed_url'>>('lobby/marketing/posters'),
   };
 }
