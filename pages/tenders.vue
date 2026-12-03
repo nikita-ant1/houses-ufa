@@ -26,20 +26,14 @@
 </template>
 
 <script setup lang="ts">
+  import { data as seo } from '@/seo/pages/tenders';
   import TenderList from '@/other-modules/tender-list/index.vue';
-  import { useBreadcrumbsStore } from '@/stores/breadcrumbs';
 
-  useCanonical();
-
-  usePageMicro('tenders.json');
-
-  const bread = useBreadcrumbsStore();
-
-  bread.set([
-    { label: 'Главная', to: '/' }, { label: 'Тендеры', to: '/tenders' },
-  ]);
-
-  await usePageSeo('tenders.json');
+  usePageSeo(seo, {
+    breadcrumbs: [
+      { label: 'Главная', to: '/' }, { label: 'Тендеры', to: '/tenders' },
+    ],
+  });
 </script>
 
 <style lang="scss">

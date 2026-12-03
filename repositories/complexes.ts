@@ -1,6 +1,7 @@
 import type { EstateIdentity } from '@/types/estate/estate-identity';
 import type { ResponseSimple } from '@/types/response';
 import type { Image } from '@/types/share';
+import type { ApiSeo } from '@/seo/types';
 
 export default function(appFetch: typeof $fetch) {
   return {
@@ -51,7 +52,7 @@ export interface ComplexOne extends EstateIdentity {
   marketing_tag:   null;
   name:            string;
   about:           About;
-  seo:             SEO;
+  seo?:            ApiSeo | null;
   images:          Image[];
   latitude:        string,
   longitude:       string,
@@ -67,13 +68,4 @@ export interface About {
   feature_2_value: string;
   feature_3_title: string;
   feature_3_value: string;
-}
-
-export interface SEO {
-  id:               number;
-  meta_description: null;
-  meta_keywords:    null;
-  meta_title:       null;
-  text_description: string;
-  text_title:       string;
 }

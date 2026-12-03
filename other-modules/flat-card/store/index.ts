@@ -3,6 +3,7 @@ import { useDataFetch } from '@/composables/useDataFetch';
 import type { RoomFactor } from '@/types/estate/flat';
 import type { Badge } from '@/types/estate/badges';
 import type { Image } from '@/types/share';
+import type { ApiSeo } from '@/seo/types';
 
 export const useFlatCard = defineStore('flatCard', () => {
   const flatId = ref<string | null>(null);
@@ -51,9 +52,12 @@ export interface Flat {
   flat_on_floor_plan_image_url: string | null;
   badges:                   Badge[],
   price_promo:              string | null,
+  seo?:                     ApiSeo | null;
 }
 
 export interface Complex {
+  id?: number;
+  slug?: string | null;
   location: string;
   name:     string;
   finishing_type: {

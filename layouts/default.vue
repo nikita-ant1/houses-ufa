@@ -22,4 +22,6 @@
 import PublicHeader from '@/other-modules/public-header/index.vue';
 import PublicFooter from '@/other-modules/public-footer/index.vue';
 import CookieModal from '@/other-modules/cookie-alert/components/ModalShow.vue';
+
+useJsonLd('site', (schema) => schema.webSite());
 </script>

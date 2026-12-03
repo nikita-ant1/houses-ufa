@@ -14,16 +14,9 @@
 
 <script setup lang="ts">
   import Params from './Params.vue';
-  import { useBreadcrumbsStore } from '@/stores/breadcrumbs';
   import { useMainFilter } from '../store';
 
   const mainFilter = useMainFilter();
-  const breadStore = useBreadcrumbsStore();
-
-  breadStore.set([
-    { label: 'Главная', to: '/' },
-    { label: 'Подборщик', to: '/main-filter' },
-  ]);
 </script>
 
 <style scoped lang="scss">

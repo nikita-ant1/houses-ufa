@@ -18,18 +18,12 @@
 </template>
 
 <script setup lang="ts">
-  import { useBreadcrumbsStore } from '@/stores/breadcrumbs';
+  import { data as seo } from '@/seo/pages/promotions';
   import PromotionList from '@/other-modules/promotion-list/index.vue';
 
-  useCanonical();
-
-  usePageMicro('promotions.json');
-
-  const bread = useBreadcrumbsStore();
-
-  bread.set([
-    { label: 'Главная', to: '/' }, { label: 'Акции', to: '/promotions' },
-  ]);
-
-  await usePageSeo('promotions/index.json');
+  usePageSeo(seo, {
+    breadcrumbs: [
+      { label: 'Главная', to: '/' }, { label: 'Акции', to: '/promotions' },
+    ],
+  });
 </script>

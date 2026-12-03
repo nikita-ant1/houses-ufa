@@ -1,4 +1,5 @@
 import type { Response } from '../response';
+import type { ApiSeo } from '@/seo/types';
 
 export type ArticlesListResponse = Response<ArticleListItem[]>;
 export type ArticleOneResponse = Response<ArticleOne>;
@@ -11,17 +12,11 @@ export interface ArticleListItem {
   title:        string;
   type:         string;
   likes_count:  number;
-  seo:          SEO;
+  seo?:         ApiSeo | null;
   slug:         string,
 }
 
-export type ArticleOne = ArticleListItem & { image: Image };
-
-export interface SEO {
-  description: string;
-  key_words:   string;
-  title:       string;
-}
+export type ArticleOne = ArticleListItem & { image: Image | null };
 
 export interface Image {
   id:            number;

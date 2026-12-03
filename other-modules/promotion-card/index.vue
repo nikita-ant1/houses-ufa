@@ -40,12 +40,9 @@
 <script setup lang="ts">
   import type { PromotionDetailed } from '@/types/promotions';
   import FilePreview from './components/FilePreview.vue';
-  import { useBreadcrumbsStore } from '@/stores/breadcrumbs';
   import Modal from './components/Modal.vue';
 
   const showed = ref(false);
-
-  const bread = useBreadcrumbsStore();
 
   const route = useRoute();
 
@@ -53,17 +50,18 @@
     computed(() => `marketing/promotions/${route.params.id}`),
   );
 
-  bread.set([
-    { label: 'Главная', to: '/' },
-    { label: 'Акции', to: '/promotions' },
-    { label: response.value?.data.title ?? '', to: '/promotions/' + response.value?.data.slug },
-  ]);
-
-  useHead({
+  usePageSeo(() => ({
     title: response.value?.data.title,
-    meta: [
-      { name: 'description', content: response.value?.data.subtitle },
-    ],
+    description: response.value?.data.subtitle,
+  }), {
+    breadcrumbs: () => {
+      const items = [{ label: 'Главная', to: '/' }, { label: 'Акции', to: '/promotions' }];
+      const promotion = response.value?.data;
+      if (promotion?.title) {
+        items.push({ label: promotion.title, to: '/promotions/' + promotion.slug });
+      }
+      return items;
+    },
   });
 </script>
 

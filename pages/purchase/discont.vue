@@ -37,27 +37,19 @@
 </template>
 
 <script setup lang="ts">
-import { useBreadcrumbsStore } from '@/stores/breadcrumbs';
+import { data as seo } from '@/seo/pages/purchase';
 import StepItem from '@/other-modules/purchase/components/discont/StepItem.vue';
 import PromoCard from '@/other-modules/purchase/components/discont/PromoCard.vue';
 import QuestionForm from '@/other-modules/question-form/index.vue';
 import FormReferral from '@/other-modules/purchase/components/discont/FormReferral/index.vue';
 
-useCanonical();
-
-usePageMicro('purchase/discont.json');
-
-useSeoMeta({
-  title: 'Программа лояльности от ГК «Жилой Квартал»',
+usePageSeo(seo.discont, {
+  breadcrumbs: [
+    { label: 'Главная', to: '/' },
+    { label: 'Как купить', to: '/purchase' },
+    { label: 'Программа лояльности', to: '/purchase/discont' },
+  ],
 });
-
-const bread = useBreadcrumbsStore();
-
-bread.set([
-  { label: 'Главная', to: '/' },
-  { label: 'Как купить', to: '/purchase' },
-  { label: 'Программа лояльности', to: '/purchase/discont' },
-]);
 </script>
 
 <style lang="scss" src="@/other-modules/purchase/styles/style.scss"></style>

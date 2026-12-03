@@ -146,28 +146,22 @@ import TownBooklets from '@/other-modules/booklets-list/TownBooklets.vue';
 import TownProgress from '@/other-modules/town-progress/index.vue';
 import { addTownsWidget, addTownsScript, removeWidgets } from '@/scripts/marquiz';
 import { useTownOne } from '@/stores/pages/town-one'
-import { useBreadcrumbsStore } from '@/stores/breadcrumbs'
+import { getApiSeo } from '@/seo/utils'
 import { useEstateSaleList } from '@/other-modules/estate-sale-list/store';
 
 const api = useNuxtApp().$api
 const townOne = useTownOne()
-const bread = useBreadcrumbsStore()
 const saleList = useEstateSaleList()
 const details = useEstateDetails('towns', api.towns.show)
 const town = useDataOrFail(await details.request)
 const showDetails = details.isCurrent() && !(await details.redirect(town.value))
 
 if (showDetails) {
-  const { id, name } = town.value
   townOne.town = { data: town.value }
-  bread.set([
-    { label: 'Главная', to: '/' },
-    { label: name },
-  ])
-
-  useCanonical()
-  usePageMicro(`towns/slugs/${id}/local_business.json`)
-  usePageMicro(`towns/slugs/${id}/breadcrumbs.json`)
+  usePageSeo(() => getApiSeo(town.value.seo), {
+    breadcrumbs: () => [{ label: 'Главная', to: '/' }, { label: town.value.name }],
+    schema: (schema) => schema.place(town.value),
+  })
 
   addTownsScript()
   onMounted(() => {
@@ -175,7 +169,5 @@ if (showDetails) {
     addTownsWidget()
   })
   onUnmounted(removeWidgets)
-
-  await usePageSeo(`towns/slugs/${id}.json`)
 }
 </script>

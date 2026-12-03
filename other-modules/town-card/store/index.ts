@@ -1,6 +1,7 @@
 import { defineStore } from 'pinia';
 import { useDataFetch } from '@/composables/useDataFetch';
 import type { Badge } from '@/types/estate/badges';
+import type { ApiSeo } from '@/seo/types';
 
 export const useTownCard = defineStore('townCard', () => {
   const townId = ref<number | null>(null);
@@ -63,6 +64,7 @@ export interface Data {
   is_in_favorite: boolean;
   badges:    Badge[];
   video_url: string | null;
+  seo?:      ApiSeo | null;
 }
 
 export interface Layout {

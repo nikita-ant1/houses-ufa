@@ -45,6 +45,7 @@
   </section>
 </template>
 <script lang="ts" setup>
+import { data as seo } from '@/seo/pages/about';
 import CompanyShortInfo from '@/other-modules/company-short-info/index.vue';
 import CompanyHeader from '@/other-modules/company-header/index.vue';
 import CompanyVacancies from '@/other-modules/company-vacancies/index.vue';
@@ -52,17 +53,11 @@ import CompanyForm from '@/other-modules/company-form/index.vue';
 import CompanyObjectList from '@/other-modules/company-object-list/index.vue';
 import History from '@/components/cards/History.vue';
 import CompanyTeam from '@/other-modules/company-team/index.vue';
-import { useBreadcrumbsStore } from '@/stores/breadcrumbs';
 
-useCanonical();
-
-usePageMicro('about.json');
-
-const bread = useBreadcrumbsStore();
-
-bread.set([
-  { label: 'Главная', to: '/' }, { label: 'О компании', to: '/about' },
-]);
-
-await usePageSeo('about.json');
+usePageSeo(seo, {
+  breadcrumbs: [
+    { label: 'Главная', to: '/' }, { label: 'О компании', to: '/about' },
+  ],
+  schema: (schema) => schema.aboutPage(),
+});
 </script>

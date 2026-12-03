@@ -18,29 +18,21 @@
   </section>
 </template>
 <script lang="ts" setup>
-  import { useBreadcrumbsStore } from '@/stores/breadcrumbs';
-  import { useRoute } from 'vue-router';
-
-  const bread = useBreadcrumbsStore();
-
-  bread.set([
-    { label: 'Главная', to: '/' }, { label: 'Контакты', to: '/contacts' },
-  ]);
-
-  usePageMicro('contacts.json');
+  import { data as seo } from '@/seo/pages/contacts';
 
   const route = useRoute();
 
-  useCanonical({ preserveParams: [ 'type' ] });
-
-  await getSeo();
-
-  function getSeo() {
-    const type = route.query.type ?? 'office' as string;
-    switch(type) {
-      case 'office': return usePageSeo('contacts/offices.json');
-      case 'service': return usePageSeo('contacts/services.json');
-    }
-  }
+  usePageSeo(() => {
+    const type = route.query.type ?? 'office';
+    if (type === 'office') return seo.office;
+    if (type === 'service') return seo.service;
+    return {};
+  }, {
+    preserveParams: ['type'],
+    breadcrumbs: [
+      { label: 'Главная', to: '/' }, { label: 'Контакты', to: '/contacts' },
+    ],
+    schema: (schema) => schema.headOffice(),
+  });
 </script>
 <style lang="scss" scoped></style>

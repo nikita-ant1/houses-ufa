@@ -17,6 +17,7 @@
   import ParamsInfo from './components/ParamsInfo.vue';
   import Header from './components/Header.vue';
   import Image from './components/Image.vue';
+  import { getApiSeo } from '@/seo/utils';
 
   const route = useRoute();
 
@@ -28,6 +29,10 @@
     { watch: [ projectId ] },
   );
   const data = useDataOrFail(res);
+
+  usePageSeo(() => getApiSeo(data.value.seo), {
+    schema: (schema) => schema.house(data.value),
+  });
 </script>
 
 <style scoped lang="scss">

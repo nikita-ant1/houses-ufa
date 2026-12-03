@@ -34,19 +34,24 @@
   import LandProjectList from '@/other-modules/land-project-list/index.vue';
   import QuestionForm from '@/other-modules/question-form/index.vue';
   import { useTownCard } from '@/other-modules/town-card/store/index';
-
-  useCanonical();
+  import { getApiSeo } from '@/seo/utils';
 
   const route = useRoute();
   const townCard = useTownCard();
 
-  townCard.setTownId(+route.params.id);
-
   const townId = computed(() => +route.params.id);
+  const id = townId.value;
+  townCard.setTownId(id);
 
-  await useLazyAsyncData(() => townCard.show());
+  await useLazyAsyncData(`estate-card:${id}`, () => townCard.show());
+
+  usePageSeo(() => {
+    const data = townCard.data?.data;
+    return getApiSeo(data?.id === id ? data.seo : undefined);
+  });
 
   onUnmounted(() => {
+    if (townCard.townId !== id) return;
     townCard.data = null;
     townCard.townId = null;
   });

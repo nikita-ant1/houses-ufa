@@ -38,26 +38,18 @@
 </template>
 
 <script setup lang="ts">
-import { useBreadcrumbsStore } from '@/stores/breadcrumbs';
+import { data as seo } from '@/seo/pages/purchase';
 import StepItems from '@/other-modules/purchase/components/trade-in/StepItems.vue';
 import PromoCard from '@/other-modules/purchase/components/trade-in/PromoCard.vue';
 import QuestionForm from '@/other-modules/question-form/index.vue';
 
-useCanonical();
-
-usePageMicro('purchase/trade_in.json');
-
-useSeoMeta({
-  title: 'Трейд-ин',
+usePageSeo(seo.tradeIn, {
+  breadcrumbs: [
+    { label: 'Главная', to: '/' },
+    { label: 'Как купить', to: '/purchase' },
+    { label: 'Трейд-ин', to: '/purchase/trade-in' },
+  ],
 });
-
-const bread = useBreadcrumbsStore();
-
-bread.set([
-  { label: 'Главная', to: '/' },
-  { label: 'Как купить', to: '/purchase' },
-  { label: 'Трейд-ин', to: '/purchase/trade-in' },
-]);
 </script>
 
 <style lang="scss" src="@/other-modules/purchase/styles/style.scss"></style>

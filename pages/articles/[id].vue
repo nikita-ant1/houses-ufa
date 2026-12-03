@@ -22,15 +22,7 @@
   import ArticlesReadMoreList from '@/other-modules/articles-readmore-list/index.vue';
   import ArticleCard from '@/other-modules/article-card/index.vue';
   import QuestionForm from '@/other-modules/question-form/index.vue';
-  import { useBreadcrumbsStore } from '@/stores/breadcrumbs';
-
   const route = useRoute();
 
-  useCanonical();
-
-  const bread = useBreadcrumbsStore();
-
   const slug = computed(() => route.params.id as string);
-
-  bread.set([ { label: 'Главная', to: '/' }, { label: 'Пресс-центр', to: '/articles' } ]);
 </script>

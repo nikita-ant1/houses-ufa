@@ -103,13 +103,10 @@ export default defineNuxtConfig({
     }
   },
   // devtools: { enabled: true },
-  modules: ['@pinia/nuxt', 'nuxt-swiper', 'nuxt-jsonld', 'nuxt-viewport'],
+  modules: ['@pinia/nuxt', 'nuxt-swiper', 'nuxt-viewport'],
   runtimeConfig: {
     sitemapFile: '.data/sitemap.json',
     public: definePublicConfig(),
-  },
-  appConfig: {
-    seoBase: 'https://seo.dash-gkufa.ru/',
   },
   pinia: {
     autoImports: [

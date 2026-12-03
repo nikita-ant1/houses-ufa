@@ -18,36 +18,18 @@
 <script setup lang="ts">
   import MainFilter from '@/other-modules/main-filter/index.vue';
   import QuestionForm from '@/other-modules/question-form/index.vue';
-  import { useRoute } from 'vue-router';
   import { data } from '@/seo/pages/main-filter';
-
-  useHead({
-    meta: [
-      {
-        name: 'robots',
-        content: 'noindex',
-      }
-    ]
-  })
-
-  useCanonical({ preserveParams: ['page'] });
 
   const route = useRoute();
 
-  const seo = getSeo();
-
-  useSeoMeta({
-    title: seo.title,
-    description: seo.description,
+  usePageSeo(() => {
+    const type = route.query.filterType;
+    const seo = type === 'towns' || type === 'out-city-flats' ? data[type] : data.flats;
+    return { ...seo, robots: 'noindex' };
+  }, {
+    preserveParams: ['page'],
+    breadcrumbs: [
+      { label: 'Главная', to: '/' }, { label: 'Подборщик', to: '/main-filter' },
+    ],
   });
-
-  function getSeo() {
-    const type = route.query.filterType as string;
-    switch(type) {
-      case 'towns': return data.towns;
-      case 'flats': return data.flats;
-      case 'out-city-flats': return data['out-city-flats'];
-    }
-    return data.flats;
-  }
 </script>

@@ -105,10 +105,9 @@ import ComplexBooklets from '@/other-modules/booklets-list/ComplexBooklets.vue';
 import PurchaseMethods from '@/components/Estate/PurchaseMethods/index.vue';
 import { addComplexesWidget, removeWidgets, addComplexesScript } from '@/scripts/marquiz';
 import { useComplexOne } from '@/stores/pages/complex-one';
-import { useBreadcrumbsStore } from '@/stores/breadcrumbs';
+import { getApiSeo } from '@/seo/utils';
 
 const api = useNuxtApp().$api;
-const bread = useBreadcrumbsStore();
 const complexOneStore = useComplexOne();
 const details = useEstateDetails('complexes', api.complexes.show);
 const complex = useDataOrFail(await details.request);
@@ -116,19 +115,15 @@ let showDetails = details.isCurrent() && !(await details.redirect(complex.value)
 
 if (showDetails) {
   const { id } = complex.value;
-  const housesRequest = useAsyncData(`complexes:${id}:houses`, () => api.complexes.houses(id));
-
-  useCanonical();
-  usePageMicro(`complexes/slugs/${id}/local_business.json`);
-  usePageMicro(`complexes/slugs/${id}/breadcrumbs.json`);
-  await usePageSeo(`complexes/slugs/${id}.json`);
-
-  const { data: houses } = await housesRequest;
+  const { data: houses } = await useAsyncData(`complexes:${id}:houses`, () => api.complexes.houses(id));
   showDetails = details.isCurrent();
   if (showDetails) {
     complexOneStore.complex = { data: complex.value };
     complexOneStore.houses = houses.value;
-    bread.set([ { label: 'Главная', to: '/' }, { label: complex.value.name } ]);
+    usePageSeo(() => getApiSeo(complex.value.seo), {
+      breadcrumbs: () => [{ label: 'Главная', to: '/' }, { label: complex.value.name }],
+      schema: (schema) => schema.apartmentComplex(complex.value),
+    });
 
     addComplexesScript();
     onMounted(addComplexesWidget);

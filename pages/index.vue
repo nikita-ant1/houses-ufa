@@ -57,6 +57,7 @@
 </template>
 
 <script setup lang="ts">
+import { data as seo } from '@/seo/pages/index';
 import SectionNews from '@/other-modules/last-news-list/components/SectionNews.vue';
 import EstateSaleList from '@/other-modules/estate-sale-list/index.vue';
 import EstateGridList from '@/other-modules/estate-list-grid/index.vue';
@@ -67,9 +68,7 @@ import CreditListShort from '@/other-modules/credit-list-short/index.vue';
 import OurObjectMap from '@/other-modules/our-object-map/index.vue';
 import HomeBanner from '@/other-modules/home-banner/index.vue';
 
-useCanonical();
-
-usePageMicro('index.json');
-
-await usePageSeo('index.json');
+usePageSeo(seo, {
+  schema: (schema) => [schema.organization(), schema.headOffice()],
+});
 </script>

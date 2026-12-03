@@ -13,18 +13,11 @@
 </template>
 
 <script setup lang="ts">
-  import { useBreadcrumbsStore } from '@/stores/breadcrumbs';
 
   defineEmits<{
     (event: 'clearFilter'): void,
   }>();
 
-  const breadStore = useBreadcrumbsStore();
-
-  breadStore.set([
-    { label: 'Главная', to: '/' },
-    { label: 'Подобрать жильё', to: '/complexes' },
-  ]);
 </script>
 
 <style scoped lang="scss">

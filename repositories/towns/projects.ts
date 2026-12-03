@@ -1,4 +1,5 @@
 import type { ResponseSimple } from '@/types/response';
+import type { ApiSeo } from '@/seo/types';
 
 export default function(appFetch: typeof $fetch) {
   return {
@@ -17,6 +18,10 @@ export interface ProjectOne {
   type:        Type;
   feed_images: FeedImage[];
   video_url: string | null;
+  seo?:        ApiSeo | null;
+  number_of_rooms?: number | null;
+  number_of_floors?: number | null;
+  town?: { name: string } | null;
 }
 
 export interface FeedImage {

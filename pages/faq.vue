@@ -23,18 +23,12 @@
 </template>
 
 <script lang="ts" setup>
+  import { data as seo } from '@/seo/pages/faq';
   import Faq from '@/other-modules/faq/index.vue';
-  import { useBreadcrumbsStore } from '@/stores/breadcrumbs';
 
-  useCanonical();
-
-  usePageMicro('faq.json');
-
-  const bread = useBreadcrumbsStore();
-
-  bread.set([
-    { label: 'Главная', to: '/' }, { label: 'Вопросы и ответы', to: '/faq' },
-  ]);
-
-  await usePageSeo('faq.json');
+  usePageSeo(seo, {
+    breadcrumbs: [
+      { label: 'Главная', to: '/' }, { label: 'Вопросы и ответы', to: '/faq' },
+    ],
+  });
 </script>

@@ -36,26 +36,18 @@
 </template>
 
 <script setup lang="ts">
-import { useBreadcrumbsStore } from '@/stores/breadcrumbs';
+import { data as seo } from '@/seo/pages/purchase';
 import StepItems from '@/other-modules/purchase/components/mat-capital/StepItems.vue';
 import PromoCard from '@/other-modules/purchase/components/mat-capital/PromoCard.vue';
 import QuestionForm from '@/other-modules/question-form/index.vue';
 
-useCanonical();
-
-usePageMicro('purchase/mat_capital.json');
-
-useSeoMeta({
-  title: 'Материнский капитал',
+usePageSeo(seo.matCapital, {
+  breadcrumbs: [
+    { label: 'Главная', to: '/' },
+    { label: 'Как купить', to: '/purchase' },
+    { label: 'Материнский капитал', to: '/purchase/mat-capital' },
+  ],
 });
-
-const bread = useBreadcrumbsStore();
-
-bread.set([
-  { label: 'Главная', to: '/' },
-  { label: 'Как купить', to: '/purchase' },
-  { label: 'Материнский капитал', to: '/purchase/mat-capital' },
-]);
 </script>
 
 <style lang="scss" src="@/other-modules/purchase/styles/style.scss"></style>

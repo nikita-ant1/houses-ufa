@@ -1,12 +1,12 @@
-import { RouteLocationRaw } from 'vue-router';
+import type { RouteLocationRaw } from 'vue-router';
 
-interface Item {
+export interface BreadcrumbItem {
   label: string,
   to?: RouteLocationRaw
 }
 
 interface State {
-  items: Item[],
+  items: BreadcrumbItem[],
 }
 
 export const useBreadcrumbsStore = defineStore('breadcrumbsStore', {
@@ -14,13 +14,13 @@ export const useBreadcrumbsStore = defineStore('breadcrumbsStore', {
     items: []
   }),
   actions: {
-    push(item: Item): void {
+    push(item: BreadcrumbItem): void {
       this.items.push(item);
     },
     pop(): void {
       this.items.pop();
     },
-    set(items: Item[]) {
+    set(items: BreadcrumbItem[]) {
       this.items = items;
     },
     reset() {

@@ -20,10 +20,14 @@
 </template>
 
 <script setup lang="ts">
+  import { data as seo } from '@/seo/pages/complexes';
   import ComplexMainFilter from '@/other-modules/complex-main-filter/index.vue';
   import QuestionForm from '@/other-modules/question-form/index.vue';
 
-  useCanonical();
-  usePageMicro('complexes/index/breadcrumbs.json');
-  await usePageSeo('complexes/index.json');
+  usePageSeo(seo, {
+    breadcrumbs: [
+      { label: 'Главная', to: '/' },
+      { label: 'Подобрать жильё', to: '/complexes' },
+    ],
+  });
 </script>

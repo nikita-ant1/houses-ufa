@@ -17,20 +17,12 @@
 </template>
 
 <script setup lang="ts">
+  import { data as seo } from '@/seo/pages/progress';
   import EstateGridList from '@/other-modules/estate-list-grid/index.vue';
-  import { useBreadcrumbsStore } from '@/stores/breadcrumbs';
 
-  useCanonical();
-
-  const bread = useBreadcrumbsStore();
-
-  bread.set([
-    { label: 'Главная', to: '/' }, { label: 'Ход строительства', to: '/progress' },
-  ]);
-
-  useSeoMeta({
-    title: 'Ход строительства',
-    description: 'Ход строительства жилый комплексов и коттеджей',
-    keywords: 'Онлайн камеры, строительство, дома, коттеджи',
+  usePageSeo(seo, {
+    breadcrumbs: [
+      { label: 'Главная', to: '/' }, { label: 'Ход строительства', to: '/progress' },
+    ],
   });
 </script>

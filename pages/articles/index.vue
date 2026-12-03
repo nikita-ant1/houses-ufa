@@ -27,30 +27,20 @@
 <script lang="ts" setup>
 import ArticlesFilter from '@/other-modules/articles-filter/index.vue';
 import QuestionForm from '@/other-modules/question-form/index.vue';
-import { useBreadcrumbsStore } from '@/stores/breadcrumbs';
-import { useRoute } from 'vue-router';
-
-useCanonical({ preserveParams: [ 'type' ] });
-
-usePageMicro('press-center.json');
+import { data as seo } from '@/seo/pages/articles';
 
 const route = useRoute();
 
-const bread = useBreadcrumbsStore();
-
-bread.set([
-  { label: 'Главная', to: '/' }, { label: 'Пресс-центр', to: '/articles' },
-]);
-
-await getSeo();
-
-function getSeo() {
-  const type = route.query.type ?? 'tiding' as string;
-
-  switch(type) {
-    case 'tiding': return usePageSeo('articles/news.json');
-    case 'mass_media': return usePageSeo('articles/smi.json')
-  }
-}
+usePageSeo(() => {
+  const type = route.query.type ?? 'tiding';
+  if (type === 'tiding') return seo.news;
+  if (type === 'mass_media') return seo.smi;
+  return {};
+}, {
+  preserveParams: ['type'],
+  breadcrumbs: [
+    { label: 'Главная', to: '/' }, { label: 'Пресс-центр', to: '/articles' },
+  ],
+});
 </script>
 <style lang="scss" scoped></style>

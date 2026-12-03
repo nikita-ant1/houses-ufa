@@ -29,21 +29,13 @@
 </template>
 
 <script setup lang="ts">
-  import { useBreadcrumbsStore } from '@/stores/breadcrumbs';
+  import { data as seo } from '@/seo/pages/documents';
 
-  useCanonical();
-
-  useSeoMeta({
-    title: 'Документы',
+  usePageSeo(seo, {
+    breadcrumbs: [
+      { label: 'Главная', to: '/' }, { label: 'Документы', to: '/documents' },
+    ],
   });
-
-  usePageMicro('documents.json');
-
-  const bread = useBreadcrumbsStore();
-
-  bread.set([
-    { label: 'Главная', to: '/' }, { label: 'Документы', to: '/documents' },
-  ]);
 
   const api = useNuxtApp().$api;
   const res = await useAsyncData(unpackData(api.pressCenter.notes));

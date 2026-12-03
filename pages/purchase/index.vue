@@ -26,21 +26,13 @@
 </template>
 
 <script setup lang="ts">
+import { data as seo } from '@/seo/pages/purchase';
 import NavItems from '@/other-modules/purchase/components/NavItems.vue';
-import { useBreadcrumbsStore } from '@/stores/breadcrumbs'
 
-useCanonical();
-
-usePageMicro('purchase/index.json');
-
-useSeoMeta({
-  title: 'Как купить',
+usePageSeo(seo.index, {
+  breadcrumbs: [
+    { label: 'Главная', to: '/' },
+    { label: 'Как купить', to: '/purchase' },
+  ],
 });
-
-const bread = useBreadcrumbsStore();
-
-bread.set([
-  { label: 'Главная', to: '/' },
-  { label: 'Как купить', to: '/purchase' },
-]);
 </script>

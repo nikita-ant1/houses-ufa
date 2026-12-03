@@ -1,5 +1,6 @@
 import type { Image } from '../share';
 import type { EstateIdentity } from './estate-identity';
+import type { ApiSeo } from '@/seo/types';
 
 export interface About {
   id:              number;
@@ -10,15 +11,6 @@ export interface About {
   feature_2_value: string;
   feature_3_title: string;
   feature_3_value: string;
-}
-
-export interface SEO {
-  id:               number;
-  meta_description: null;
-  meta_keywords:    null;
-  meta_title:       null;
-  text_description: string;
-  text_title:       string;
 }
 
 export interface Document {
@@ -48,7 +40,7 @@ export interface EstateCard extends EstateIdentity {
   marketing_tag:      null;
   name:               string;
   about:              About;
-  seo:                SEO;
+  seo?:               ApiSeo | null;
   latitude:           string,
   longitude:          string,
   sight_picture:      Image | null,
