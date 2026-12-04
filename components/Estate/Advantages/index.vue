@@ -144,6 +144,8 @@ watch(
   }
 
   img {
+    position: absolute;
+    inset: 0;
     transition: transform 200ms;
   }
 }
