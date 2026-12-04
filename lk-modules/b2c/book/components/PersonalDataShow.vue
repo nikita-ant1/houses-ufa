@@ -94,9 +94,12 @@
         </div>
       </div>
     </section>
-    <BaseButton class="passport-show__action" :disabled="bookStore.booking" @click="onSubmit">
-      Забронировать
-    </BaseButton>
+    <div class="passport-show__action">
+      <LegalDocumentsNotice class="tw-mb-4" />
+      <BaseButton :disabled="bookStore.booking" @click="onSubmit">
+        Забронировать
+      </BaseButton>
+    </div>
   </div>
 </template>
 

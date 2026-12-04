@@ -16,6 +16,9 @@
         placeholder="+7 (999) 999 99-99"
         v-model="authStore.currentPhone"
       />
+      <LegalDocumentsNotice>
+        Продолжая регистрацию, вы соглашаетесь
+      </LegalDocumentsNotice>
       <div>
         <label class="tw-text-text02 tw-text-sm tw-font-normal tw-block tw-mb-2" for="partFile">Карта партнера*</label>
         <input id="partFile" type="file" @change="uploadFile">

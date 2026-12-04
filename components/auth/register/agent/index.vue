@@ -27,6 +27,7 @@
           @update:modelValue="updateAgency"
         />
       </div>
+      <LegalDocumentsNotice />
       <BaseButton :disabled="isSubmitting" type="submit">
         Зарегистрироваться
       </BaseButton>

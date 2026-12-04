@@ -19,9 +19,9 @@
         </button>
       </div>
     </div>
-    <div class="footer-sidebar__text">
-      <p v-html="caption"></p>
-    </div>
+    <LegalDocumentsNotice class="footer-sidebar__text">
+      Отправляя любую форму на&nbsp;сайте, вы соглашаетесь
+    </LegalDocumentsNotice>
     <div class="soc-block">
       <a
         v-for="(value, key) in contactsStore.social"
@@ -44,11 +44,6 @@
   const contactsStore = useContactsStore();
 
   const contacts = computed(() => contactsStore.contacts);
-
-  const caption = `
-    Отправляя любую форму на&nbsp;сайте, вы&nbsp;соглашаетесь с&nbsp;<a class="tw-text-primary hover:tw-text-primary-hover" href="/docs/sogl.pdf" target="_blank">политикой конфиденциальности</a> данного сайта
-    <br><br><a class="tw-text-primary hover:tw-text-primary-hover" href="/docs/polz-sogl.pdf" target="_blank">Пользовательское соглашение</a>
-  `;
 </script>
 
 <style scoped lang="scss">

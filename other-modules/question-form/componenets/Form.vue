@@ -42,9 +42,7 @@
       />
       <div class="quest-form__bottom">
         <div class="quest-form__actions">
-          <p class="quest-form__perc quest-form__input">
-            Нажимая кнопку, вы соглашаетесь с&nbsp;<a href="/docs/sogl.pdf" target="_blank">условиями обработки персональных данных</a>
-          </p>
+          <LegalDocumentsNotice class="quest-form__perc quest-form__input" />
           <BaseButton class="quest-form__input" type="submit" :disabled="store.loading">
             Отправить
           </BaseButton>

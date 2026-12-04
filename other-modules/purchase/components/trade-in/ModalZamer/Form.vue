@@ -35,9 +35,7 @@
     />
     <div class="milav-form__bottom">
       <div class="milav-form__actions">
-        <p class="milav-form__perc milav-form__input">
-          Нажимая кнопку, вы соглашаетесь с&nbsp;<a href="/docs/sogl.pdf" target="_blank">условиями обработки персональных данных</a>
-        </p>
+        <LegalDocumentsNotice class="milav-form__perc milav-form__input" />
         <BaseButton class="milav-form__input" type="submit" :disabled="isSubmitting">
           Отправить
         </BaseButton>
@@ -141,11 +139,6 @@
     }
 
     &__perc {
-      @apply tw-text-text02 tw-text-sm;
-      a {
-        @apply tw-text-primary;
-      }
-
       @include lg {
         @apply tw-text-xs;
       }

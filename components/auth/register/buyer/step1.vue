@@ -18,6 +18,7 @@
         v-model="authStore.currentPhone"
       />
     </div>
+    <LegalDocumentsNotice />
     <div class="tw-flex tw-gap-5">
       <BaseButton theme="gray" paddingClasses="tw-px-4" @click="() => $emit('prev')">
         Назад

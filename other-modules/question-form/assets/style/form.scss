@@ -31,11 +31,6 @@
   }
 
   &__perc {
-    @apply tw-text-text02 tw-text-sm;
-    a {
-      @apply tw-text-primary;
-    }
-
     @include lg {
       @apply tw-text-xs;
     }

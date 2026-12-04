@@ -95,9 +95,12 @@
         </div>
       </div>
     </section>
-    <BaseButton class="passport-show__action" :disabled="store.finishing" @click="onSubmit">
-      Отправить заявку
-    </BaseButton>
+    <div class="passport-show__action">
+      <LegalDocumentsNotice class="tw-mb-4" />
+      <BaseButton :disabled="store.finishing" @click="onSubmit">
+        Отправить заявку
+      </BaseButton>
+    </div>
     <ModalSuccess v-model="successShowed" />
   </div>
 </template>

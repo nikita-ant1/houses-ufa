@@ -36,9 +36,7 @@
       <!-- v-model="store.form.message" -->
     <div class="tender-form__actions">
       <div class="tender-form__section">
-        <p class="tender-form__column tender-form__perc">
-          Нажимая кнопку, вы соглашаетесь с&nbsp;<a href="/docs/sogl.pdf" target="_blank">условиями обработки персональных данных</a>
-        </p>
+        <LegalDocumentsNotice class="tender-form__column" />
         <!-- :disabled="store.loading" -->
         <BaseButton class="tender-form__column" type="submit">
           Отправить
@@ -92,14 +90,6 @@
 
     &__actions {
       margin-top: 32px;
-    }
-
-    &__perc {
-      @apply tw-text-sm tw-text-text02;
-
-      a {
-        @apply tw-text-primary;
-      }
     }
   }
 </style>

@@ -83,6 +83,9 @@
           />
         </div>
         <div class="book-passport-form-grid__actions">
+          <LegalDocumentsNotice class="tw-mb-4">
+            Сохраняя данные, вы соглашаетесь
+          </LegalDocumentsNotice>
           <BaseButton type="submit" theme="green" :disabled="isSubmitting">
             Продолжить
           </BaseButton>

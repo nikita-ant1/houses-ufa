@@ -37,9 +37,9 @@
     <div class="quest-form__bottom">
       <div class="quest-form__actions">
         <BaseCheckbox class="quest-form__input" name="agree" label="" :checkedValue="true" :uncheckedValue="false" v-model="agree">
-          <p class="quest-form__perc">
-            Нажимая кнопку, вы соглашаетесь с&nbsp;<a href="/docs/sogl.pdf" target="_blank">условиями обработки персональных данных</a>
-          </p>
+          <LegalDocumentsNotice class="quest-form__perc">
+            Я соглашаюсь
+          </LegalDocumentsNotice>
         </BaseCheckbox>
         <BaseButton class="quest-form__input btn-submit" type="submit" :disabled="!agree || isSubmitting">
           Отправить
@@ -72,6 +72,8 @@
   const api = useNuxtApp().$api;
 
   async function onSubmit() {
+    if (!agree.value) return;
+
     try {
       await api.purchase.bindReferral({
         ...form,

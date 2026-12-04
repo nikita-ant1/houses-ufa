@@ -25,6 +25,7 @@
               Подписаться
             </BaseButton>
           </div>
+          <LegalDocumentsNotice class="tw-w-full" />
         </Form>
       </div>
     </div>

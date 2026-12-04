@@ -35,9 +35,7 @@
       v-model="store.form.message"
     />
     <div class="consult-form__section consult-form__item">
-      <p class="consult-form__column consult-form__perc">
-        Нажимая кнопку, вы соглашаетесь с&nbsp;<a href="/docs/sogl.pdf" target="_blank">условиями обработки персональных данных</a>
-      </p>
+      <LegalDocumentsNotice class="consult-form__column" />
       <BaseButton class="consult-form__column" type="submit" :disabled="store.loading">
         Получить консультацию
       </BaseButton>
@@ -94,14 +92,6 @@
       display: flex;
       flex-wrap: wrap;
       margin: 0 -10px;
-    }
-
-    &__perc {
-      @apply tw-text-sm tw-text-text02;
-
-      a {
-        @apply tw-text-primary;
-      }
     }
 
     &__bottom {

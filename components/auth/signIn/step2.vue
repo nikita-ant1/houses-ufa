@@ -31,6 +31,9 @@
     >
       <input id="captcha-token" type="hidden" name="smart-token" value="">
     </div>
+    <LegalDocumentsNotice>
+      Продолжая, вы соглашаетесь
+    </LegalDocumentsNotice>
     <div class="tw-flex tw-gap-5">
       <BaseButton
         theme="gray"

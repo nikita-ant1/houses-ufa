@@ -28,9 +28,7 @@
     </div>
     <div class="promo-form__actions">
       <div class="promo-form__section">
-        <p class="promo-form__column promo-form__perc">
-          Нажимая кнопку, вы соглашаетесь с&nbsp;<a href="/docs/sogl.pdf" target="_blank">условиями обработки персональных данных</a>
-        </p>
+        <LegalDocumentsNotice class="promo-form__column" />
 
         <BaseButton class="promo-form__column" type="submit" :disabled="isSubmitting">
           Отправить
@@ -120,14 +118,6 @@
 
     &__actions {
       margin-top: 32px;
-    }
-
-    &__perc {
-      @apply tw-text-sm tw-text-text02;
-
-      a {
-        @apply tw-text-primary;
-      }
     }
   }
 </style>
