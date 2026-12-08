@@ -23,6 +23,7 @@ const layout = computed(() => {
 </script>
 
 <style scoped lang="scss">
+@use "sass:list";
 .advantages-grid {
   display: grid;
   gap: 20px;
@@ -54,9 +55,9 @@ const layout = computed(() => {
   &--count-7,
   &--count-8 {
     $areas: a b c d e f g h;
-    @for $i from 1 through length($areas) {
+    @for $i from 1 through list.length($areas) {
       .advantages-grid__item:nth-child(#{$i}) {
-        grid-area: nth($areas, $i);
+        grid-area: list.nth($areas, $i);
       }
     }
   }

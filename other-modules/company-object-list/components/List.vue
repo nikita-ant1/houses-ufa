@@ -60,7 +60,7 @@
     >
       <SwiperSlide v-for="(item, idx) in list" :key="idx">
         <div
-          class="tw-relative tw-rounded-2xl tw-overflow-hidden tw-inline-block tw-h-[380px] lg:h-[320px] tw-w-full tw-bg-black-gradient tw-bg-[url('/img/hero-pattern.svg')]"
+          class="tw-relative tw-rounded-2xl tw-overflow-hidden tw-inline-block tw-h-[380px] lg:h-[320px] tw-w-full tw-bg-black-gradient"
           :style="{
             background: `linear-gradient(45deg, rgba(0, 0, 0, 0.50) 0%, rgba(0, 0, 0, 0.00) 100%), url(${item.img})  50% / cover no-repeat`,
           }"

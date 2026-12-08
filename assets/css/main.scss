@@ -1,14 +1,13 @@
-@import './mixins/screens.scss';
-@import './base.scss';
-@import './utils/animation.scss';
-@import './comps/section.scss';
-@import './comps/accordion.scss';
-@import './comps/swiper.scss';
-@import './comps/plan.scss';
-@import './comps/burger.scss';
-@import './comps/wrapper.scss';
-@import './fonts.scss';
-@import 'animate.css';
+@use './base.scss';
+@use './utils/animation.scss';
+@use './comps/section.scss';
+@use './comps/accordion.scss';
+@use './comps/swiper.scss';
+@use './comps/plan.scss';
+@use './comps/burger.scss';
+@use './comps/wrapper.scss';
+@use './fonts.scss';
+@use 'animate.css';
 
 @tailwind base;
 @tailwind components;

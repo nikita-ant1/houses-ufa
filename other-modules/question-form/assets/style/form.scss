@@ -1,3 +1,5 @@
+@use "../../../../assets/css/mixins/screens" as *;
+
 .quest-form {
   &__form {
     display: flex;

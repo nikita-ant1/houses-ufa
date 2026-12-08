@@ -75,4 +75,6 @@
   });
 </script>
 
-<style lang="scss" src="@/other-modules/purchase/styles/style.scss"></style>
+<style lang="scss">
+  @use "@/other-modules/purchase/styles/style.scss";
+</style>

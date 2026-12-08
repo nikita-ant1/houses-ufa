@@ -1,3 +1,5 @@
+@use '../mixins/screens' as *;
+
 @layer components {
   .section {
     margin-bottom: 96px;

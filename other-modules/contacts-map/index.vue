@@ -149,7 +149,7 @@ const tabs = [
   @apply tw-rounded-2xl tw-overflow-hidden tw-h-screen  lg:tw-h-[560px] xl:tw-h-[608px] tw-relative;
 
   margin-inline: -16px;
-  @sceen lg {
+  @screen lg {
     width: 100%;
     margin: 0;
   }

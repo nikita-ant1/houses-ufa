@@ -102,7 +102,9 @@
   }
 </script>
 
-<style scoped src="@/other-modules/question-form/assets/style/form.scss"></style>
+<style scoped lang="scss">
+  @use "@/other-modules/question-form/assets/style/form.scss";
+</style>
 
 <style scoped lang="scss">
   .notice {

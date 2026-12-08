@@ -46,7 +46,7 @@
 
 <style scoped lang="scss">
   .sale-flat-slider {
-    &::v-deep .estate-card-bottom__house {
+    :deep(.estate-card-bottom__house) {
       min-height: 48px;
     }
   }

@@ -97,4 +97,6 @@
   }
 </script>
 
-<style scoped src="../assets/style/form.scss"></style>
+<style scoped lang="scss">
+  @use "../assets/style/form.scss";
+</style>
