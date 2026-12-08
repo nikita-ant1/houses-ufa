@@ -17,7 +17,7 @@
 
   function toMainFilter() {
     router.push({
-      path: '/complexes',
+      name: 'complexes',
       query: { complex_id: props.complexId }
     });
   }

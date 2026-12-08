@@ -21,8 +21,8 @@ const items = useDataOrFail(res)
 
 function toMainFilter() {
   router.push({
-    path: '/main-filter',
-    query: { filterType: 'towns', object_id: props.townId },
+    name: 'towns',
+    query: { town_id: props.townId },
   })
 }
 </script>
