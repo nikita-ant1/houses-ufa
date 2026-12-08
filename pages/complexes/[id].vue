@@ -20,7 +20,7 @@
 
     <section class="section">
       <div class="wrapper">
-        <ComplexAdvantages :complex-id="complex.id" />
+        <ComplexAdvantages :complexId="complex.id" />
       </div>
     </section>
 

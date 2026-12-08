@@ -1,3 +1,4 @@
+import type { AdvantageOne } from '@/types/estate/advantages';
 import type { EstateIdentity } from '@/types/estate/estate-identity';
 import type { ResponseSimple } from '@/types/response';
 import type { Image } from '@/types/share';
@@ -16,6 +17,9 @@ export default function(appFetch: typeof $fetch) {
           with_storehouses: 1,
         },
       });
+    },
+    advantages(id: number) {
+      return appFetch<ResponseSimple<AdvantageOne[]>>(`lobby/estate/complexes/${id}/advantages`);
     },
   };
 }

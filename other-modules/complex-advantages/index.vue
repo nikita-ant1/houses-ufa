@@ -3,23 +3,17 @@
 </template>
 
 <script setup lang="ts">
-  import { useComplexAdvantages } from './store';
-
   const props = defineProps<{
     complexId: number,
   }>();
 
-  const route = useRoute();
   const router = useRouter();
-  const store = useComplexAdvantages();
-
-  store.setComplexId(props.complexId);
-
-  await useLazyAsyncData(() => {
-    return store.show();
-  });
-
-  const items = computed(() => store.advantages?.data ?? []);
+  const { $api } = useNuxtApp();
+  const res = await useAsyncData(
+    `complex-advantages-${props.complexId}`,
+    unpackData(() => $api.complexes.advantages(props.complexId)),
+  );
+  const items = useDataOrFail(res);
 
   function toMainFilter() {
     router.push({
