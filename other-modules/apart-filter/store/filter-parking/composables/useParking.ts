@@ -3,7 +3,7 @@ import { useFilterHead } from '../../filter-head';
 import { useDataFetch } from '@/composables/useDataFetch';
 import type { QueryFilter } from '../../filter-parkstor-params/composables/useParams';
 import { usePagination } from '../../composables/usePagination';
-import { ComputedRef } from 'vue';
+import type { ComputedRef } from 'vue';
 
 function useParking(queryFilter: ComputedRef<QueryFilter>) {
   const complexOne = useComplexOne();

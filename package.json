@@ -6,35 +6,43 @@
     "dev": "nuxt dev",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
-    "postinstall": "nuxt prepare"
+    "postinstall": "nuxt prepare",
+    "typecheck": "nuxt typecheck"
   },
   "devDependencies": {
-    "@nuxt/devtools": "latest",
-    "@types/node": "^18.16.19",
+    "@types/node": "^26.6.11",
     "@yandex/ymaps3-types": "^0.0.12",
-    "autoprefixer": "^10.4.14",
-    "nuxt": "^3.6.2",
-    "nuxt-viewport": "^2.1.6",
+    "autoprefixer": "^10.4.21",
+    "nuxt": "4.7.1",
+    "nuxt-viewport": "2.6.1",
     "playwright-core": "1.58.2",
-    "postcss": "^8.4.25",
+    "postcss": "^8.5.0",
     "prettier": "3.0.0",
-    "tailwindcss": "^3.3.2"
-  },
-  "overrides": {
-    "vue": "latest"
+    "tailwindcss": "~3.4.0",
+    "sass": "^1.98.0",
+    "vue-tsc": "3.4.1",
+    "typescript": "~5.9.3"
   },
   "dependencies": {
-    "@pinia/nuxt": "^0.4.11",
-    "@vee-validate/i18n": "^4.11.7",
-    "@vee-validate/rules": "^4.11.7",
+    "@pinia/nuxt": "^0.11.0",
+    "@vee-validate/i18n": "4.15.1",
+    "@vee-validate/rules": "4.15.1",
     "animate.css": "^4.1.1",
-    "maska": "^2.1.10",
-    "nuxt-swiper": "^1.2.2",
-    "pinia": "^2.1.4",
-    "sass": "^1.63.6",
-    "sass-loader": "^13.3.2",
+    "maska": "^3.2.0",
+    "pinia": "^3.0.0",
     "serve": "14.2.1",
-    "vee-validate": "^4.10.6",
-    "vite-plugin-svg-icons": "^2.0.1"
-  }
+    "vee-validate": "4.15.1",
+    "vite-plugin-svg-icons": "^2.0.1",
+    "swiper": "14.5.0",
+    "vue": "^3.5.46",
+    "vue-router": "^5.5.3",
+    "ofetch": "^1.5.1",
+    "defu": "^6.1.7",
+    "h3": "^1.15.11",
+    "nitropack": "^2.14.0"
+  },
+  "engines": {
+    "node": "26.x"
+  },
+  "type": "module"
 }

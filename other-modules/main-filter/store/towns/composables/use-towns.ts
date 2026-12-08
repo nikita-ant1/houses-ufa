@@ -4,6 +4,7 @@ import { useSeqDataFetch } from '@/composables/useSeqDataFetch';
 
 export function useTowns(queryParams: ComputedRef<QueryParams>) {
   const { response, next, pagination, loadingNext } = useSeqDataFetch<Town>('estate/filter/estates', {
+    key: 'main-filter:towns',
     query: queryParams,
   });
 

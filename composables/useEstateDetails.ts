@@ -7,7 +7,7 @@ export function useEstateDetails<T extends EstateIdentity>(
   type: EstateType,
   show: (identifier: string | number) => Promise<ResponseSimple<T>>,
 ) {
-  const route = useRoute();
+  const route = useRoute<'complexes-id' | 'cottage-settlements-id' | 'progress-towns-id' | 'progress-complexes-id'>();
   const router = useRouter();
   const path = route.path;
   const identifier = resolveEstateIdentifier(type, route.params.id as string);

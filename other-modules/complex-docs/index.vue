@@ -12,7 +12,7 @@
 </template>
 
 <script setup lang="ts">
-  import { DocumentItem } from './types';
+  import type { DocumentItem } from './types';
   import List from './components/List.vue';
 
   const props = defineProps<{

@@ -28,10 +28,11 @@
   store.executeId = undefined;
   store.townId = undefined;
 
-  await useAsyncData(() => {
+  await useAsyncData(async () => {
     store.executeId = props.excludeId;
     store.townId = props.townId;
-    return store.show();
+    await store.show();
+    return true;
   }, { lazy: true });
 </script>
 

@@ -15,7 +15,7 @@
 
 <script setup lang="ts">
   import Item from './components/Item.vue';
-  import { PromotionListItem } from '@/types/promotions';
+  import type { PromotionListItem } from '@/types/promotions';
 
   const { data: response } = await useDataFetch<{ data: PromotionListItem[] }>('marketing/promotions');
 </script>

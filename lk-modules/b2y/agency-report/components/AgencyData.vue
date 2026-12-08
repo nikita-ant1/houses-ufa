@@ -14,7 +14,7 @@
 </template>
 
 <script setup lang="ts">
-  import { ProfileB2Y } from '@/lk-modules/b2y/profile/types';
+  import type { ProfileB2Y } from '@/lk-modules/b2y/profile/types';
 
   defineProps<{
     profile?: ProfileB2Y,

@@ -184,7 +184,7 @@ const marksFilter = computed(() => {
 let map
 let clusterer
 onMounted(() => {
-  if (ymaps) {
+  if (typeof ymaps !== 'undefined') {
     ymaps.ready(init)
     function init() {
       // Создание карты.

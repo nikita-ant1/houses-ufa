@@ -167,7 +167,7 @@
 <script setup lang="ts">
 //@ts-nocheck
 import CompareHead from './HeadTown.vue';
-import { decriptionHeadApartment } from './models'
+import type { decriptionHeadApartment } from './models'
 const headListMobProps = defineProps<{
   values: decriptionHeadApartment[]
   parentEl: HTMLElement

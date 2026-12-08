@@ -1214,7 +1214,6 @@
           {{ activePartId + 1 }}/{{ parts.length }}
         </div>
         <Swiper
-          :modules="[SwiperNavigation]"
           @swiper="onSwiper"
           @slideChange="onSlideChange"
           class="tw-mb-3.5"

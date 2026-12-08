@@ -1,20 +1,14 @@
-# Nuxt 3 Minimal Starter
+# Houses Ufa · Nuxt 4
 
-Look at the [Nuxt 3 documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+Look at the [Nuxt 4 documentation](https://nuxt.com/docs/4.x/getting-started/introduction) to learn more.
 
 ## Setup
 
-Make sure to install the dependencies:
+Use Node.js 26 for local development, builds and the production server.
 
 ```bash
-# npm
-npm install
-
-# pnpm
-pnpm install
-
-# yarn
-yarn install
+nvm use
+npm ci
 ```
 
 ## Development Server

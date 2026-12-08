@@ -13,7 +13,7 @@ const mapEl = ref()
 const taxiLinkStart = 'https://taxi.yandex.ru/'
 const taxiLink = ref('')
 const mapInit = () => {
-  if (ymaps) {
+  if (typeof ymaps !== 'undefined') {
     ymaps.ready(init)
     function init() {
       // Создание карты.

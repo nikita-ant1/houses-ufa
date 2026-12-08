@@ -1,4 +1,4 @@
-import { ResponseSimple } from '@/types/response';
+import type { ResponseSimple } from '@/types/response';
 
 export function unpackData<T>(cb: () => Promise<ResponseSimple<T>>) {
   return async () => {

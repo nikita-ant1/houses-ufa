@@ -13,7 +13,6 @@
           class="tw-rounded-2xl tw-overflow-hidden tw-h-[412px] lg:tw-h-[560px]"
         >
           <Swiper
-            :modules="[SwiperPagination, SwiperNavigation]"
             :slides-per-view="1"
             :pagination="{
               type: 'bullets',

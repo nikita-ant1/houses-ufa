@@ -16,7 +16,7 @@
       </BaseButton>
       <p class="estate-header__caption">{{ caption }}</p>
     </div>
-    <Swiper class="estate-header__slider" :autoplay="{ delay: 5000 }" loop :modules="[Autoplay, EffectFade]" watchOverflow effect="fade" :speed="500">
+    <Swiper class="estate-header__slider" :autoplay="{ delay: 5000 }" loop watchOverflow effect="fade" :speed="500">
       <SwiperSlide class="estate-header__slide" v-for="image in images">
         <img class="estate-header__img" :src="image.url" :width="image.width ?? 'auto'" :height="image.height ?? 'auto'" :alt="name" />
       </SwiperSlide>
@@ -25,8 +25,7 @@
 </template>
 
 <script setup lang="ts">
-  import { Image } from '@/types/share';
-  import { Autoplay, EffectFade } from 'swiper/modules';
+  import type { Image } from '@/types/share';
 
   interface Props {
     name: string,

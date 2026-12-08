@@ -31,7 +31,6 @@
     <BaseTabsTabContent v-model="tab">
       <BaseTabsTabContentItem name="apartments" key="apartments">
         <Swiper
-          :modules="[SwiperPagination, SwiperNavigation]"
           :slides-per-view="1"
           :breakpoints="{
             '1024': {

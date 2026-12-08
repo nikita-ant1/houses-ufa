@@ -4,6 +4,7 @@ import type { Flat } from '@/types/estate/flat';
 
 export function useFlats(queryParams: ComputedRef<QueryParams>) {
   const { response, next, pagination, loadingNext } = useSeqDataFetch<Flat>('estate/filter/flats', {
+    key: 'main-filter:flats',
     query: queryParams,
   });
 

@@ -27,7 +27,7 @@
 </template>
 
 <script setup lang="ts">
-  import { MotivationLevel } from '../types';
+  import type { MotivationLevel } from '../types';
 
   defineProps<{
     items: MotivationLevel[],

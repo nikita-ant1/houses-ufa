@@ -36,8 +36,8 @@
 
 <script setup lang="ts">
   import ListItem from './ListItem.vue';
-  import { ParkingOne } from '@/types/estate/parking';
-  import { PlaceOne } from '@/types/estate/place';
+  import type { ParkingOne } from '@/types/estate/parking';
+  import type { PlaceOne } from '@/types/estate/place';
 
   interface Props {
     placeName: string,

@@ -97,7 +97,7 @@
 <script setup lang="ts">
 // @ts-nocheck
 import CompareHead from './HeadFlat.vue';
-import {
+import type {
   decriptionHeadApartment,
   apartmentGeneralDescriptionT,
   cottageGeneralDescriptionT,

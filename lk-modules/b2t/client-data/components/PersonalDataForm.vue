@@ -94,7 +94,7 @@
 
 <script setup lang="ts">
   import { type PassportData, useClientProfile } from '@/lk-modules/b2t/client-data/store/index';
-  import { Form, SubmissionHandler } from 'vee-validate';
+  import { Form, type SubmissionHandler } from 'vee-validate';
 
   const props = defineProps<{
     phone: string,

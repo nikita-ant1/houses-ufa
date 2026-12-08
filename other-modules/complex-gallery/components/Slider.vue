@@ -31,7 +31,6 @@
   const store = useComplexGallery();
 
   const swiperOpts = {
-    modules: [SwiperPagination, SwiperNavigation],
     slidesPerView: 1,
     pagination: {
       type: 'bullets',

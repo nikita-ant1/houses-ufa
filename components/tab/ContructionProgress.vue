@@ -10,7 +10,6 @@
     <BaseTabsTabContent v-model="tab" class="-tw-mx-4 lg:tw-mx-0">
       <BaseTabsTabContentItem name="photos" key="photos" class="tw-relative">
         <Swiper
-          :modules="[SwiperPagination, SwiperNavigation]"
           :slides-per-view="1.12"
           :space-between="12"
           :centeredSlides="true"
@@ -71,7 +70,6 @@
       </BaseTabsTabContentItem>
       <BaseTabsTabContentItem name="cameras" key="cameras" class="tw-relative">
         <Swiper
-          :modules="[SwiperPagination, SwiperNavigation]"
           :slides-per-view="1.3"
           :space-between="20"
           :centeredSlides="true"

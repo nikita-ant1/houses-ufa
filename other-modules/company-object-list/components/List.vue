@@ -42,7 +42,6 @@
       </div>
     </div>
     <Swiper
-      :modules="[SwiperPagination, SwiperNavigation]"
       @swiper="onSwiper"
       @slideChange="onSlideChange"
       :slides-per-view="1"

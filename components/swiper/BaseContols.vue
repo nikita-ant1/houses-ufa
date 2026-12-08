@@ -35,6 +35,8 @@
   </button>
 </template>
 <script setup lang="ts">
+import { useSwiper } from 'swiper/vue'
+
 const swiper = useSwiper()
 onMounted(() => {
   if (swiper.value) {

@@ -30,7 +30,10 @@
     }
   }, { immediate: true });
 
-  await useAsyncData(() => filter.show());
+  await useAsyncData(async () => {
+    await filter.show();
+    return true;
+  });
 </script>
 
 <style scoped lang="scss">

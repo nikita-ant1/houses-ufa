@@ -12,8 +12,9 @@
 
   const profile = useClientProfile();
 
-  await useAsyncData(() => {
-    return profile.showProfile();
+  await useAsyncData(async () => {
+    await profile.showProfile();
+    return true;
   });
 </script>
 

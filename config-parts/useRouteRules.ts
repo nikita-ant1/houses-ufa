@@ -1,5 +1,5 @@
-import articles from '../seo/301/articles';
-import promotions from '../seo/301/promotions';
+import articles from '../seo/301/articles.ts';
+import promotions from '../seo/301/promotions.ts';
 
 export default function() {
   return {

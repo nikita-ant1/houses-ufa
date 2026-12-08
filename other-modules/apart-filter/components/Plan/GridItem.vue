@@ -12,7 +12,7 @@
       <BaseIcon class="tw-w-full tw-h-full" color="tw-fill-base02" :name="iconName" />
     </div>
   </button>
-  <Teleport to="body">
+  <Teleport to="#teleports">
     <Transition
       leave-active-class="animate__animated anim-200ms animate__zoomOut"
       enter-active-class="animate__animated anim-100ms animate__zoomIn"

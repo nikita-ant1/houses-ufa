@@ -27,7 +27,6 @@
         <BaseTabsTabContent v-model="tab" class="tw-h-full">
           <BaseTabsTabContentItem name="render" key="render" class="tw-h-full">
             <Swiper
-              :modules="[SwiperPagination, SwiperNavigation]"
               :pagination="{
                 type: 'bullets',
                 el: '.swiper-pagination',
@@ -75,7 +74,6 @@
               </div>
             </div>
             <Swiper
-              :modules="[SwiperPagination, SwiperNavigation]"
               @swiper="onSwiper"
               @slideChange="onSlideChange"
               class="tw-h-[31px] lg:tw-h-full"

@@ -1,6 +1,6 @@
 import type { StatType } from './useParams';
-import { RowAgency } from '../types/agency';
-import { RowAgent } from '../types/agent';
+import type { RowAgency } from '../types/agency';
+import type { RowAgent } from '../types/agent';
 
 export default function useList(type: 'b2t' | 'b2y', month: Ref<number>, tabValue: Ref<StatType>) {
 

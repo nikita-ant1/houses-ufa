@@ -20,7 +20,7 @@
 </template>
 
 <script setup lang="ts">
-  import { Flat } from '../store';
+  import type { Flat } from '../store';
   import { useFilterList } from '@/other-modules/apart-filter/store/filter-list';
   import { useFilterHead } from '@/other-modules/apart-filter/store/filter-head';
 

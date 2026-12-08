@@ -24,7 +24,6 @@
   const isEmpty = computed(() => filter.currentFilter.data.value?.data?.length === 0);
 
   const swiperProps = {
-    modules: [SwiperPagination, SwiperNavigation],
     spaceBetween: 20,
     slidesPerView: 1,
     navigation: {

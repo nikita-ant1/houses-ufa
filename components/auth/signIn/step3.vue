@@ -44,7 +44,7 @@ import { storeToRefs } from 'pinia'
 import { useAuthStore } from '~/stores/auth'
 import { Form } from 'vee-validate'
 import { useNotifyStore } from '@/stores/notify'
-import { UserType } from '@/types/user';
+import type { UserType } from '@/types/user';
 
 const emits = defineEmits<{
   (event: 'next'): void

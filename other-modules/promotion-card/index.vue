@@ -44,7 +44,7 @@
 
   const showed = ref(false);
 
-  const route = useRoute();
+  const route = useRoute<'promotions-id'>();
 
   const { data: response } = await useDataFetch<{ data: PromotionDetailed }>(
     computed(() => `marketing/promotions/${route.params.id}`),

@@ -49,7 +49,7 @@ import HeadListMobileTown from './HeadListMobileTown.vue';
 import BodyFlat from './BodyFlat.vue';
 import BodyTown from './BodyTown.vue';
 import { useFavList } from '@/other-modules/favorite-list/store';
-import {
+import type {
   decriptionHeadApartment,
   apartmentGeneralDescriptionT,
   cottageGeneralDescriptionT,

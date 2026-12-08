@@ -2,7 +2,6 @@
   <div class="tw-whitespace-nowrap">
     <div class="tw-flex tw-flex-col tw-gap-6">
       <Swiper
-        :modules="[SwiperPagination, SwiperNavigation]"
         :slides-per-view="1"
         :pagination="{
           type: 'bullets',
@@ -41,7 +40,7 @@
 </template>
 <script setup lang="ts">
 // @ts-nocheck
-import { decriptionHeadApartment } from './models'
+import type { decriptionHeadApartment } from './models'
 const isSelected = ref(false)
 const compareHeadProps = defineProps<{
   description: decriptionHeadApartment

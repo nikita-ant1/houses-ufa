@@ -2,7 +2,7 @@ import { useComplexOne } from '@/stores/pages/complex-one';
 import { useFilterHead } from '../../filter-head';
 import { useDataFetch } from '@/composables/useDataFetch';
 import type { QueryFilter } from '../../filter-flats-params/composables/useParams';
-import { ComputedRef } from 'vue';
+import type { ComputedRef } from 'vue';
 import type { RoomFactor } from '@/types/estate/flat';
 
 function usePlan(queryFilter: ComputedRef<QueryFilter>) {

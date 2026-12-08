@@ -1,5 +1,5 @@
 <template>
-  <Teleport to="body">
+  <Teleport to="#teleports">
     <div
       v-if="!leaved && disabledModal"
       class="base-modal"

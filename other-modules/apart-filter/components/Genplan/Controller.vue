@@ -43,7 +43,8 @@
 
   const head = useFilterHead();
 
-  const complexId = computed(() => +useRoute().params.id);
+  const route = useRoute<'complexes-id'>();
+  const complexId = computed(() => +route.params.id);
 
   const currentInd = ref(0);
   const literId = ref<number | null>(null);

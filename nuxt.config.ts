@@ -2,15 +2,15 @@
 import { createSvgIconsPlugin } from 'vite-plugin-svg-icons';
 import path from 'path';
 
-import * as YandexMap from './scripts/yandex-map';
-import * as YandexMetric from './scripts/yandex-metric';
-import * as Roistat from './scripts/roistat';
-import * as Envybox from './scripts/envybox';
-import * as Pixel from './scripts/pixel';
-import * as Pixel2 from './scripts/pixel2';
-import * as Captcha from './scripts/ysmartcaptcha';
-import * as Botfaqtor from './scripts/botfaqtor';
-import useRouteRules from './config-parts/useRouteRules';
+import * as YandexMap from './scripts/yandex-map.ts';
+import * as YandexMetric from './scripts/yandex-metric.ts';
+import * as Roistat from './scripts/roistat.ts';
+import * as Envybox from './scripts/envybox.ts';
+import * as Pixel from './scripts/pixel.ts';
+import * as Pixel2 from './scripts/pixel2.ts';
+import * as Captcha from './scripts/ysmartcaptcha.ts';
+import * as Botfaqtor from './scripts/botfaqtor.ts';
+import useRouteRules from './config-parts/useRouteRules.ts';
 
 function definePublicConfig() {
   const host = 'https://admin.gkufa.ru/';
@@ -26,6 +26,9 @@ function definePublicConfig() {
 
 export default defineNuxtConfig({
   ssr: true,
+  srcDir: '.',
+  future: { compatibilityVersion: 5 },
+  compatibilityDate: '2026-12-08',
   routeRules: useRouteRules(),
   app: {
     head: {
@@ -103,20 +106,10 @@ export default defineNuxtConfig({
     }
   },
   // devtools: { enabled: true },
-  modules: ['@pinia/nuxt', 'nuxt-swiper', 'nuxt-viewport'],
+  modules: ['@pinia/nuxt', 'nuxt-viewport'],
   runtimeConfig: {
     sitemapFile: '.data/sitemap.json',
     public: definePublicConfig(),
-  },
-  pinia: {
-    autoImports: [
-      // automatically imports `defineStore`
-      'defineStore', // import { defineStore } from 'pinia'
-      ['defineStore', 'definePiniaStore'], // import { defineStore as definePiniaStore } from 'pinia'
-    ],
-  },
-  swiper: {
-    modules: ['navigation', 'pagination', 'effect-fade'],
   },
   viewport: {
     breakpoints: {
@@ -161,12 +154,6 @@ export default defineNuxtConfig({
         scss: {
           additionalData: '@use "@/assets/css/mixins/screens.scss" as *;'
         }
-      }
-    },
-    vue: {
-      script: {
-          defineModel: true,
-          propsDestructure: true
       }
     },
   }

@@ -1,5 +1,5 @@
 import * as Tokens from '@/helpers/tokens';
-import { ParkingOne } from '@/types/estate/parking';
+import type { ParkingOne } from '@/types/estate/parking';
 
 export function useFavoriteParkings() {
   const config = useRuntimeConfig();

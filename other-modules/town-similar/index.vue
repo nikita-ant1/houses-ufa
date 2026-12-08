@@ -7,7 +7,7 @@
   import { useTownSimilar } from './store';
 
   const store = useTownSimilar();
-  const route = useRoute();
+  const route = useRoute<'towns-id'>();
 
   store.setTownId(+route.params.id);
 

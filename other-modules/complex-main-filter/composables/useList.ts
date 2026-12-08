@@ -7,6 +7,7 @@ export default async function(filter: ReturnType<typeof useFilter>) {
   const route = useRoute();
 
   const { response, next, pagination, loadingNext, page } = useSeqDataFetch<Flat>('estate/filter/flats', {
+    key: 'complex-main-filter',
     query: params,
   }, route.query.page ? +route.query.page : undefined);
 

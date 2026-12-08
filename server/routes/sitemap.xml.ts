@@ -1,3 +1,5 @@
+import { defineEventHandler, getRequestHeader, handleCacheHeaders, setHeader, setResponseStatus } from 'h3';
+import { useRuntimeConfig } from 'nuxt/server';
 import { createHash } from 'node:crypto';
 import { getSiteOrigin } from '../utils/site';
 import { getSitemapSnapshot } from '../utils/sitemap-snapshot';
@@ -13,7 +15,7 @@ function escapeXml(value: string) {
 
 export default defineEventHandler(async (event) => {
   const origin = getSiteOrigin(event);
-  const { sitemapFile, public: { rootApi } } = useRuntimeConfig(event);
+  const { sitemapFile, public: { rootApi } } = useRuntimeConfig();
   const sitemap = await getSitemapSnapshot(sitemapFile, rootApi);
   if (!sitemap) {
     setResponseStatus(event, 503);

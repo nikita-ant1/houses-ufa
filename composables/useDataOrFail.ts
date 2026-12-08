@@ -1,28 +1,20 @@
 import type { NuxtError } from '#app';
-import type { AsyncData } from 'nuxt/app';
 
-export type GetSuccessType<T> = T extends Awaited<AsyncData<infer R1,any>> ? Ref<Exclude<R1, undefined | null>> : never;
-
-export default function<T extends Awaited<AsyncData<any,any>>>(res: T): GetSuccessType<T> {
-  const { data, error } = res;
-
-  watchError(error, (e) => {
-    throw createError({
-      ...e,
-      fatal: true,
-    });
-  });
-
-  return data as any;
-}
-
-function checkError(error: NuxtError, cb: (error: NuxtError) => void) {
-  if(error) {
-    cb(error);
+export default function<T>(result: { data: Ref<T>, error: Ref<NuxtError | undefined | null> }) {
+  function throwIfFailed(error: NuxtError | undefined | null) {
+    if (error) {
+      throw createError({
+        cause: error,
+        statusCode: error.statusCode,
+        statusMessage: error.statusMessage,
+        message: error.message,
+        data: error.data,
+        fatal: true,
+      });
+    }
   }
-}
 
-function watchError(error: Ref<NuxtError>, cb: (error: NuxtError) => void) {
-  checkError(error.value, cb);
-  watch(error, (e) => checkError(e, cb));
+  throwIfFailed(result.error.value);
+  watch(result.error, throwIfFailed);
+  return result.data as Ref<NonNullable<T>>;
 }

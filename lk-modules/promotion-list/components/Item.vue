@@ -7,7 +7,7 @@
 </template>
 
 <script setup lang="ts">
-  import { PromoOne } from '../types';
+  import type { PromoOne } from '../types';
 
   defineProps<{
     item: PromoOne,

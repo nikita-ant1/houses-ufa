@@ -23,7 +23,6 @@
 
           <template v-if="tab === 'render'">
             <Swiper
-              :modules="[SwiperPagination, SwiperNavigation]"
               :pagination="{
                 type: 'bullets',
                 el: '.swiper-pagination',
@@ -71,7 +70,6 @@
               </div>
             </div>
             <Swiper
-              :modules="[SwiperPagination, SwiperNavigation]"
               @swiper="onSwiper"
               @slideChange="onSlideChange"
               class="tw-h-[31px] lg:tw-h-full"

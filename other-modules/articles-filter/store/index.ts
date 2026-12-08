@@ -26,6 +26,7 @@ const useArticlesFilter = defineStore('articlesFilter', () => {
   });
 
   const { response: articles, pagination, loadingNext, next } = useSeqDataFetch<ArticleListItem>('press-center/articles', {
+    key: 'articles-filter',
     query,
   });
 

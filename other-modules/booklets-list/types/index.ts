@@ -1,4 +1,4 @@
-import { Image } from '@/types/share';
+import type { Image } from '@/types/share';
 
 export interface File {
   id: number,

@@ -1,5 +1,5 @@
 <template>
-  <Teleport to="body">
+  <Teleport to="#teleports">
     <Transition
       enter-active-class="animate__animated animate__fadeIn animate__fast"
       leave-active-class="animate__animated animate__fadeOut animate__fast"

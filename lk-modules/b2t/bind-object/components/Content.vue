@@ -27,7 +27,10 @@
     contentRef.value.scrollIntoView({ behavior: 'smooth' })
   }
 
-  await useAsyncData(() => mainFilter.show(), { lazy: true });
+  await useAsyncData(async () => {
+    await mainFilter.show();
+    return true;
+  }, { lazy: true });
 
   watch(() => mainFilter.loading, (val) => {
     if(val) {

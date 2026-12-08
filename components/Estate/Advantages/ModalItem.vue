@@ -18,7 +18,6 @@
       />
       <Swiper
         v-else
-        :modules="[SwiperPagination]"
         :pagination="{ clickable: true }"
         class="advantage-detail__gallery"
       >

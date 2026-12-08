@@ -12,7 +12,6 @@
     <div class="tw-mb-6">
       <Swiper
         v-if="src.length > 0"
-        :modules="[SwiperPagination, SwiperNavigation]"
         :slides-per-view="1"
         :pagination="{
           type: 'bullets',

@@ -45,7 +45,7 @@
 
 <script setup lang="ts">
   import { usePrettyAmount } from '../../../composables/usePrettyAmount';
-  import { Flat } from '../store/filter-list/composables/useFlats';
+  import type { Flat } from '../store/filter-list/composables/useFlats';
   import { getRoomsCount } from '@/plugins/rooms-count';
 
   interface Props {

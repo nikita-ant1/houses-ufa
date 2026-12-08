@@ -69,7 +69,7 @@ const marks = [
 let map
 
 onMounted(() => {
-  if (ymaps) {
+  if (typeof ymaps !== 'undefined') {
     console.log(ymaps);
     
     ymaps.ready(init)

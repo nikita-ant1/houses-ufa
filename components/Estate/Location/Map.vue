@@ -28,7 +28,7 @@ const props = withDefaults(
 const filtredLocations = computed(() => props.locations)
 
 onMounted(() => {
-  ymaps.ready(initMap)
+  if (typeof ymaps !== 'undefined') ymaps.ready(initMap)
 })
 
 let map: any

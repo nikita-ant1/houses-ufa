@@ -88,7 +88,7 @@
   import ModalKeyOrderSuccessCancel from '@/lk-modules/b2c/order-keys/components/ModalKeyOrderSuccessCancel.vue';
   import { getRoomsCount } from '@/plugins/rooms-count';
   import { formatKeyDate } from '@/lk-modules/b2c/order-keys/helpers';
-  import { SlotResponse } from '@/lk-modules/b2c/order-keys/composables/useOrder';
+  import type { SlotResponse } from '@/lk-modules/b2c/order-keys/composables/useOrder';
 
   const props = defineProps<{
     town?: UserTown,

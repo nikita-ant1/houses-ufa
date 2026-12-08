@@ -19,7 +19,10 @@
 
   const filter = useEstateSaleList();
 
-  await useAsyncData(() => filter.show(), { lazy: true });
+  await useAsyncData(async () => {
+    await filter.show();
+    return true;
+  }, { lazy: true });
 </script>
 
 <style scoped lang="scss">

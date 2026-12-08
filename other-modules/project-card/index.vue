@@ -19,7 +19,7 @@
   import Image from './components/Image.vue';
   import { getApiSeo } from '@/seo/utils';
 
-  const route = useRoute();
+  const route = useRoute<'projects-id'>();
 
   const projectId = computed(() => route.params.id.toString());
 

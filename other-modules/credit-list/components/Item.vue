@@ -20,7 +20,7 @@
 </template>
 
 <script setup lang="ts">
-  import { Group } from '@/types/credit';
+  import type { Group } from '@/types/credit';
 
   interface Props {
     item: Group,

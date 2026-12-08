@@ -1,6 +1,6 @@
 <template>
   <ClientOnly>
-    <teleport to="body">
+    <teleport to="#teleports">
       <div class="base-notify">
         <transition-group
           leave-active-class="animate__animated anim-300ms animate__fadeOutDown"

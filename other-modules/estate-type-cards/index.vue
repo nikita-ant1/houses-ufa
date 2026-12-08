@@ -16,7 +16,6 @@
 
   const swiperOpts = {
     spaceBetween: 16,
-    modules: [ SwiperPagination ],
     pagination: {
       type: 'bullets',
       el: '.swiper-pagination',

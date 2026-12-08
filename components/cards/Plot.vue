@@ -37,7 +37,6 @@
     >
       <div class="tw-relative tw-overflow-hidden">
         <Swiper
-          :modules="[SwiperPagination, SwiperNavigation]"
           :pagination="{
             type: 'bullets',
             el: '.swiper-pagination',

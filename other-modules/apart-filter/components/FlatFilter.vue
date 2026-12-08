@@ -30,6 +30,9 @@
     }
   }
 
-  useAsyncData(() => load());
+  useAsyncData(async () => {
+    await load();
+    return true;
+  });
   watch(current, () => load());
 </script>

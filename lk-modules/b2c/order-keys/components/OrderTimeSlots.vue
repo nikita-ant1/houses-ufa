@@ -18,7 +18,7 @@
 </template>
 
 <script setup lang="ts">
-  import { Slot } from '../store/timeSlots';
+  import type { Slot } from '../store/timeSlots';
 
   const model = defineModel<string | null>();
 

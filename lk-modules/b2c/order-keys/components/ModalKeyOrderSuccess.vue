@@ -22,7 +22,7 @@
 
 <script setup lang="ts">
   import { formatKeyDate } from '../helpers';
-  import { SlotResponse } from '../composables/useOrder';
+  import type { SlotResponse } from '../composables/useOrder';
 
   const props = defineProps<{
     slot: SlotResponse | null,

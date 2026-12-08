@@ -7,7 +7,7 @@
   import { useFlatSimilar } from './store';
 
   const store = useFlatSimilar();
-  const route = useRoute();
+  const route = useRoute<'apartments-id'>();
 
   store.setFlatId(route.params.id as string);
 

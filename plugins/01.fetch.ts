@@ -6,18 +6,12 @@ export default defineNuxtPlugin({
   setup(nuxtApp) {
     const token = useCookie('token');
 
-    const appFetch = $fetch.create({
+    const appFetch: typeof $fetch = $fetch.create({
       baseURL: useRuntimeConfig().public.rootApi,
       retry: false,
       onRequest({ options }) {
         if(token.value) {
-          if(Array.isArray(options.headers)) {
-            options.headers.push([ 'Authorization', 'Bearer ' + token.value ]);
-          } else if(options.headers instanceof Headers) {
-            options.headers.append('Authorization', 'Bearer ' + token.value);
-          } else if(options.headers) {
-            options.headers['Authorization'] = 'Bearer ' + token.value;
-          }
+          options.headers.set('Authorization', 'Bearer ' + token.value);
         }
       },
       onResponseError({ response }) {

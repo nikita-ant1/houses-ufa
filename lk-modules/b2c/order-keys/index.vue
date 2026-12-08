@@ -28,7 +28,7 @@
 
 <script setup lang="ts">
   import { Form } from 'vee-validate';
-  import useOrder, { SlotResponse } from './composables/useOrder';
+  import useOrder, { type SlotResponse } from './composables/useOrder';
   import { useTimeSlotsStore } from './store/timeSlots';
   import OrderDayList from './components/OrderDayList.vue';
   import OrderTimeSlots from './components/OrderTimeSlots.vue';

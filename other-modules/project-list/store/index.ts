@@ -16,6 +16,7 @@ export const useProjectList = defineStore('projectList', () => {
   });
 
   const { response, next, pagination, loadingNext } = useSeqDataFetch<Project>('estate/estate-layouts', {
+    key: 'project-list',
     query,
   });
 

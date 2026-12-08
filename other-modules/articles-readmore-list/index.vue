@@ -10,8 +10,9 @@
 
   const store = useArticlesReadMore();
 
-  useAsyncData(() => {
+  useAsyncData(async () => {
     store.setArticle(props.articleId);
-    return store.show();
+    await store.show();
+    return true;
   });
 </script>

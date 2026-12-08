@@ -23,6 +23,7 @@ export const useClientProfile = defineStore('b2tClientData', () => {
     execute: showProfile
   } = useDataFetch<ProfileResponse>(url, {
     baseURL: config.public.rootApi,
+    deep: true,
     immediate: false,
     watch: false,
   });

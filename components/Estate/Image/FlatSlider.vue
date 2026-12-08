@@ -46,7 +46,6 @@
 
 
   const swiperProps = {
-    modules: [SwiperPagination, SwiperNavigation, SwiperEffectFade],
     spaceBetween: 24,
     pagination: {
       type: 'bullets',

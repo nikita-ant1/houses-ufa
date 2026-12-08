@@ -30,7 +30,6 @@
           </div>
 
           <Swiper
-            :modules="[SwiperPagination]"
             :pagination="{
               type: 'bullets',
               el: '.swiper-pagination',

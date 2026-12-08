@@ -6,7 +6,7 @@ export default function(appFetch: typeof $fetch) {
     list(targetArea: TargetAreaParam) {
       return appFetch<ResponseSimple<StratagemsItem[]>>('b2t/motivation-stratagems', {
         headers: { Accept: 'application/json' },
-        params: { target_area: targetArea },
+        query: { target_area: targetArea },
       });
     },
   };

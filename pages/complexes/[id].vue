@@ -119,7 +119,7 @@ if (showDetails) {
   showDetails = details.isCurrent();
   if (showDetails) {
     complexOneStore.complex = { data: complex.value };
-    complexOneStore.houses = houses.value;
+    complexOneStore.houses = houses.value ?? null;
     usePageSeo(() => getApiSeo(complex.value.seo), {
       breadcrumbs: () => [{ label: 'Главная', to: '/' }, { label: complex.value.name }],
       schema: (schema) => schema.apartmentComplex(complex.value),

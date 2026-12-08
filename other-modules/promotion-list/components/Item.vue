@@ -27,7 +27,7 @@
 </template>
 
 <script setup lang="ts">
-  import { PromotionListItem } from '@/types/promotions';
+  import type { PromotionListItem } from '@/types/promotions';
 
   defineProps<{
     item: PromotionListItem,

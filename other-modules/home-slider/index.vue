@@ -2,7 +2,6 @@
   <Swiper
     class="slider"
     v-if="data"
-    :modules="[ Navigation, Pagination ]"
     :spaceBetween="16"
     :speed="1400"
     loop
@@ -72,7 +71,6 @@
 
 <script setup lang="ts">
   import NavBtns from '@/components/sliders/NavBtns.vue';
-  import { Navigation, Pagination } from 'swiper/modules';
   import { ref, computed } from 'vue';
 
   const api = useNuxtApp().$api;

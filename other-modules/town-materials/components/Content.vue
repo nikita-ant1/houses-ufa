@@ -38,7 +38,6 @@
   const store = useTownMaterials();
 
   const swiperOpts = {
-    modules: [SwiperPagination, SwiperNavigation],
     slidesPerView: 1,
     pagination: {
       type: 'bullets',

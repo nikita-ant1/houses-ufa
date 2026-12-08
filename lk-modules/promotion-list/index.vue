@@ -13,7 +13,7 @@
 </template>
 
 <script setup lang="ts">
-  import { PromoOne } from './types';
+  import type { PromoOne } from './types';
   import Item from './components/Item.vue';
 
   const { data: response } = await useDataFetch<{ data: PromoOne[] }>('b2t/boosts', {

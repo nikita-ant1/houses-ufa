@@ -28,7 +28,7 @@
   }
 
   onMounted(() => {
-    ymaps.ready(initMap);
+    if (typeof ymaps !== 'undefined') ymaps.ready(initMap);
   });
 
   function createMarkLayout() {

@@ -20,7 +20,7 @@
   import { getRoomsCount } from '@/plugins/rooms-count';
   import { getApiSeo } from '@/seo/utils';
 
-  const route = useRoute();
+  const route = useRoute<'apartments-id'>();
   const flatCard = useFlatCard();
 
   const id = route.params.id as string;

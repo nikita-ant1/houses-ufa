@@ -52,7 +52,7 @@
 
   onUnmounted(() => {
     if (townCard.townId !== id) return;
-    townCard.data = null;
+    townCard.data = undefined;
     townCard.townId = null;
   });
 </script>

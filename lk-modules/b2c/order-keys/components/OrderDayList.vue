@@ -18,7 +18,7 @@
 </template>
 
 <script setup lang="ts">
-  import { OrderDay } from '../store/timeSlots';
+  import type { OrderDay } from '../store/timeSlots';
 
   const props = defineProps<{
     orderDays: OrderDay[] | null,

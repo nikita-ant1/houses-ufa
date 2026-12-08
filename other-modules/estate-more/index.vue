@@ -16,7 +16,7 @@ const props = defineProps<{
 const origin = useRequestURL().origin;
 
 const res = await useAppFetch<{ data: PosterItem[] }>('lobby/marketing/posters', {
-  params: {
+  query: {
     type: 'cottages_and_townhouses',
   }
 });

@@ -5,7 +5,6 @@
     <div>
       <Swiper
         autoHeight
-        :modules="[SwiperPagination, SwiperNavigation, SwiperEffectFade]"
         @swiper="onSwiper"
         @slideChange="onSlideChange"
         :slides-per-view="1"

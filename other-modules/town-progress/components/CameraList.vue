@@ -52,7 +52,6 @@
 
   const swiperOpts = {
     spaceBetween: 20,
-    modules: [ SwiperNavigation ],
     slidesPerView: 1,
     navigation: {
       nextEl: '.swiper-next',

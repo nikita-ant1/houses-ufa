@@ -9,7 +9,7 @@
 </template>
 
 <script setup lang="ts">
-  import { Stat } from '../types';
+  import type { Stat } from '../types';
   import Item from './Item.vue';
 
   const props = defineProps<{

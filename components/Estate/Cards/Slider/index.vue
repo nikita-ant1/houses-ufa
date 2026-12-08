@@ -19,7 +19,6 @@
   }>();
 
   const swiperOpts = {
-    modules: [ SwiperPagination ],
     spaceBetween: 10,
     slidesPerView: 1,
     pagination: {
