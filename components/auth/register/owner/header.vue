@@ -12,7 +12,7 @@
     </button>
   </div>
 </template>
-<script lang="ts">
+<script setup lang="ts">
 import { storeToRefs } from 'pinia'
 import { useAuthStore } from '~/stores/auth'
 
