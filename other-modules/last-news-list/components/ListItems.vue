@@ -22,11 +22,11 @@
 </template>
 
 <script setup lang="ts">
-  import type { ArticlesResponse } from '../store';
+  import type { ArticlesListResponse } from '@/types/articles';
 
   interface Props {
     loading: boolean,
-    news: ArticlesResponse | null,
+    news: ArticlesListResponse | null,
   }
 
   const props = defineProps<Props>();

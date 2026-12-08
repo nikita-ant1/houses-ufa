@@ -67,7 +67,7 @@
       body: 'Аккредитация в 15-ти банках РФ',
       icon: 'bank',
     },
-  ];
+  ] as const;
 </script>
 
 <style scoped lang="scss">

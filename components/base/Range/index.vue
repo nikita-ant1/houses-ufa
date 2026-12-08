@@ -163,9 +163,9 @@
 
   function setInitHands() {
     if(!controlsRef.value) return;
-    const hands = controlsRef.value.childNodes as NodeListOf<HTMLElement>;
-    setHandPosInPx(value.value?.[0] ?? props.min, hands[0], 0);
-    setHandPosInPx(value.value?.[1] ?? props.max, hands[1], hands[1].offsetWidth);
+    const [leftHand, rightHand] = controlsRef.value.children;
+    if(leftHand instanceof HTMLElement) setHandPosInPx(value.value?.[0] ?? props.min, leftHand, 0);
+    if(rightHand instanceof HTMLElement) setHandPosInPx(value.value?.[1] ?? props.max, rightHand, rightHand.offsetWidth);
   };
 
   function setFrom(val: NumOrNull) {

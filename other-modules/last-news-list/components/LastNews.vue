@@ -1,5 +1,5 @@
 <template>
-  <LastNewsList :loading="store.loading" :news="store.lastNews" />
+  <LastNewsList :loading="store.loading" :news="store.lastNews ?? null" />
 </template>
 
 <script setup lang="ts">

@@ -24,7 +24,7 @@ export default function (parentEl: HTMLElement) {
     if (parentEl && visibleEL.value && isVisibleCompareAbsolute.value) {
       let observer = new IntersectionObserver(
         (entries, observer) => {
-          if (entries[0].isIntersecting) {
+          if (entries[0]?.isIntersecting) {
             window.addEventListener('scroll', visibleCompare)
           } else {
             isVisibleCompareAbsolute.value = false

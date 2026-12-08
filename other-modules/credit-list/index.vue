@@ -2,6 +2,7 @@
   <div class="credit-list">
     <template v-for="items in grid">
       <Item
+        v-if="items[0]"
         class="credit-list__item credit-list__item--full"
         :item="items[0]"
         :img="imgIds[items[0].id]"

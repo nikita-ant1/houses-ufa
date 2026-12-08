@@ -99,7 +99,10 @@
     bindLoading.value = false;
 
     if(error.value) {
-      const msg = error.value?.data?.message;
+      const data = error.value.data;
+      const msg = data && typeof data === 'object' && 'message' in data && typeof data.message === 'string'
+        ? data.message
+        : null;
       useNotifyStore().create({
         type: 'error',
         message: msg ?? 'Не удалось привязать объект!',

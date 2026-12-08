@@ -1,7 +1,7 @@
 <template>
   <NuxtLink class="card" to="/articles/1">
     <div>
-      <div class="date tw-mb-4">{{ $formatTime(published_at) }}</div>
+      <div v-if="published_at" class="date tw-mb-4">{{ $formatDate(published_at) }}</div>
       <h4 class="tw-text-h6 lg:tw-text-h5 tw-line-clamp-3">
         {{ title }}
       </h4>

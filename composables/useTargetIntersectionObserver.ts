@@ -9,9 +9,9 @@ export default function () {
   onMounted(() => {
     console.log(scrollArea)
     if (scrollArea.value) {
-      let observer = new IntersectionObserver((entries, observer) => {
-        if (entries[0].boundingClientRect.top > 0) {
-          if (entries[0].isIntersecting) {
+      let observer = new IntersectionObserver(([entry]) => {
+        if (entry && entry.boundingClientRect.top > 0) {
+          if (entry.isIntersecting) {
             isFixed.value = false
           } else {
             isFixed.value = true
@@ -23,9 +23,9 @@ export default function () {
   })
   onUpdated(() => {
     if (scrollArea.value) {
-      let observer = new IntersectionObserver((entries, observer) => {
-        if (entries[0].boundingClientRect.top > 0) {
-          if (entries[0].isIntersecting) {
+      let observer = new IntersectionObserver(([entry]) => {
+        if (entry && entry.boundingClientRect.top > 0) {
+          if (entry.isIntersecting) {
             isFixed.value = false
           } else {
             isFixed.value = true

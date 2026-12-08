@@ -15,7 +15,7 @@
     <div class="tw-flex tw-gap-4">
       <ProgressLine
         v-for="(_, index) in lengthSteps"
-        :class="{ active: index === currentStep || currentStep > index }"
+        :class="{ active: index <= Number(currentStep) }"
       />
     </div>
   </div>

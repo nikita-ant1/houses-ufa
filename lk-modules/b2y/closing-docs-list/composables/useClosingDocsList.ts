@@ -44,11 +44,16 @@ export default function () {
     a.remove();
   }
 
+  function authHeaders(): Record<string, string> {
+    const token = getToken()?.token;
+    return token ? { Authorization: 'Bearer ' + token } : {};
+  }
+
   async function downloadDoc(doc: DocFile) {
     loadingDocs[doc.id] = true;
     const url = new URL(`b2y/closing-docs/${doc.id}`, useRuntimeConfig().public.rootApi);
     const res = await fetch(url, {
-      headers: { 'Authorization': 'Bearer ' + getToken()?.token ?? '' },
+      headers: authHeaders(),
     });
     const blob = await res.blob();
     download(blob, doc.file_name);
@@ -63,7 +68,7 @@ export default function () {
 
     const res = await fetch(url, {
       headers: {
-        'Authorization': 'Bearer ' + getToken()?.token ?? '',
+        ...authHeaders(),
         'Accept': 'application/zip',
       },
     });

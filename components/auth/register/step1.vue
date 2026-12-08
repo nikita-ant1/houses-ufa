@@ -72,6 +72,8 @@ const roles = [
     value: 'agent',
   },
 ]
-const next = () => (authStore.selectRole = selectRole.value)
+const next = () => {
+  if (selectRole.value !== null) authStore.selectRole = selectRole.value
+}
 </script>
 <style lang="scss" scoped></style>

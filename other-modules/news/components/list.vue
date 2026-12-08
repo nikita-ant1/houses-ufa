@@ -22,16 +22,6 @@ interface Article {
 interface Props {
   list: Article[]
 }
-const props = defineProps<Props>()
-const createDateTime = () => {
-  if ('1973-09-14T00:00:00Z') {
-    const create = new Date('1973-09-14T00:00:00Z')
-    return `${create.getDate()}.${
-      String(create.getMonth()).length == 1
-        ? '0' + create.getMonth()
-        : create.getMonth()
-    }.${create.getFullYear()}`
-  }
-}
+defineProps<Props>()
 </script>
 <style lang="scss" scoped></style>

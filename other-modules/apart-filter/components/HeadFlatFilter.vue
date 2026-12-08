@@ -30,10 +30,10 @@
     </div>
     <BaseTabsTabContent v-bind="animTabs" v-model="listView" keepAlive>
       <BaseTabsTabContentItem name="plan" key="plan">
-        <FloorsList :grid="plan" :loading="loadingPlan" />
+        <FloorsList :grid="plan ?? null" :loading="loadingPlan" />
       </BaseTabsTabContentItem>
       <BaseTabsTabContentItem name="list" key="list">
-        <FlatList :flats="flats" :loading="loadingFlats" />
+        <FlatList :flats="flats ?? null" :loading="loadingFlats" />
       </BaseTabsTabContentItem>
     </BaseTabsTabContent>
   </div>

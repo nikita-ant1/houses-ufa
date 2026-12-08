@@ -20,7 +20,7 @@
   store.setTownId(props.townId);
 
   function initFilter() {
-    store.filterValue = store.data?.data[0].label ?? null;
+    store.filterValue = store.data?.data[0]?.label ?? null;
   }
 
   await useLazyAsyncData(async () => {

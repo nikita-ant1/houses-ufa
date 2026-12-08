@@ -7,8 +7,8 @@
         :entrances="liter?.entrances ?? []"
         :house="liter"
         :entrance="entrance"
-        :house-id="liter?.id"
-        :entrance-id="entrance?.id"
+        :house-id="liter?.id ?? null"
+        :entrance-id="entrance?.id ?? null"
         @update:entrance-id="$emit('update:entranceId', $event)"
         @update:house-id="$emit('update:houseId', $event)"
       />

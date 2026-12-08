@@ -14,15 +14,15 @@
         <template v-if="type === 'estate'">
           <BaseSkeleton v-if="loadingTown" class="tw-h-[100px] tw-rounded-2xl tw-w-full" />
           <TownItem
-            v-else-if="townResponse && townResponse.data.length > 0"
-            :town="townResponse.data[0]"
+            v-else-if="townItem"
+            :town="townItem"
           />
         </template>
         <template v-else-if="type === 'flat'">
           <BaseSkeleton v-if="loadingFlat" class="tw-h-[100px] tw-rounded-2xl tw-w-full" />
           <FlatItem
-            v-else-if="type === 'flat' && flatResponse && flatResponse.data.length > 0"
-            :flat="flatResponse.data[0]"
+            v-else-if="flatItem"
+            :flat="flatItem"
           />
         </template>
         <Form class="check-client-form" v-slot="{ isSubmitting }" @submit="onSubmit">
@@ -237,6 +237,9 @@
     'favorites/estates/resolve-ids',
     { method: 'POST', body, immediate: false, watch: false }
   );
+
+  const townItem = computed(() => townResponse.value?.data[0]);
+  const flatItem = computed(() => flatResponse.value?.data[0]);
 
   const onSubmit: SubmissionHandler = async (_, { setErrors }) => {
     const success = await check({ object_id: props.id ?? null, object_type: props.type ?? null }, setErrors);

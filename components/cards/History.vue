@@ -182,8 +182,8 @@ const slideTo = (index: number) => {
 }
 const line = ref<HTMLElement>()
 let btns = [] as HTMLElement[]
-const setBtnRef = (el: HTMLElement) => {
-  if (el) btns.push(el)
+const setBtnRef: import('vue').VNodeRef = (el) => {
+  if (el instanceof HTMLElement) btns.push(el)
 }
 onBeforeUpdate(() => (btns = []))
 watch(activeIndex, (val) => {

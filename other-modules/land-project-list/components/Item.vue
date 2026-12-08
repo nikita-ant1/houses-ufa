@@ -38,9 +38,11 @@
   });
 
   const images = computed(() => {
-    const list = [];
-    if(renderImages.value.length !== 0) list.push(renderImages.value[0]);
-    if(planImages.value.length !== 0) list.push(planImages.value[0]);
-    return list.map(img => img.url);
+    const urls: string[] = [];
+    const [render] = renderImages.value;
+    const [plan] = planImages.value;
+    if(render) urls.push(render.url);
+    if(plan) urls.push(plan.url);
+    return urls;
   });
 </script>

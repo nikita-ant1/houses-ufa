@@ -189,7 +189,7 @@
     return selectProps(mainFilter.objectList, 'name', 'id');
   });
 
-  function selectProps<T extends Record<string, unknown>>(options: T[], labelKey: keyof T, valueKey: keyof T) {
+  function selectProps<T extends object>(options: T[], labelKey: keyof T, valueKey: keyof T) {
     return {
       'drop-down-props': {
         getLabel: (opt: T) => opt[labelKey],

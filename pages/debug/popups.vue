@@ -168,8 +168,7 @@
             v-bind="{
               min: 1,
               max: 30,
-              name1: 'floor-to',
-              name2: 'floor-from',
+              name: 'floor',
               label: 'Этаж',
             }"
           />
@@ -177,8 +176,7 @@
             v-bind="{
               min: 29,
               max: 120,
-              name1: 'square-to',
-              name2: 'square-from',
+              name: 'square',
               label: 'Площадь, м²',
             }"
           />

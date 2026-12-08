@@ -9,8 +9,8 @@
           <div class="nav-menu__inner">
             <NavItemsMobile class="nav-menu__items-mobile" :items="navMenu" />
             <NavItems class="nav-menu__items" :items="navMenu" />
-            <div v-if="banner" class="nav-menu__banner">
-              <Banner :banner="banner" />
+            <div class="nav-menu__banner">
+              <Banner />
             </div>
           </div>
         </div>
@@ -21,9 +21,8 @@
 
 <script setup lang="ts">
   import { useMenuStore } from '@/stores/menu';
-  import { useBannerStore } from '@/stores/banner';
   import { useScrollToggle } from '@/composables/useScrollToggle';
-  import Banner from './Banner.vue';
+  import Banner from '@/other-modules/public-header/components/Banner.vue';
   import NavItems from './NavItems.vue';
   import NavItemsMobile from './NavItemsMobile.vue';
 
@@ -33,7 +32,6 @@
   }
 
   const menuStore = useMenuStore();
-  const bannerStore = useBannerStore();
 
   const navMenu = computed(() => {
     return menuStore.navMenu;
@@ -45,10 +43,6 @@
   });
 
   useScrollToggle(toRef(props, 'showed'));
-
-  const banner = computed(() => {
-    return bannerStore.banner;
-  });
 
   watch(() => props.showed, (val) => {
     if(val) {

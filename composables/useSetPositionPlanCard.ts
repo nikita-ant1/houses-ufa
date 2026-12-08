@@ -4,7 +4,7 @@ export default function () {
   const cardOpenModal = ref(false)
   const card = ref<HTMLElement>()
   const cardCoords = ref({})
-  const changeHouse = (evt: MouseEvent, id: number) => {
+  const changeHouse = (evt: MouseEvent) => {
     if (window.innerWidth >= 1024) {
       const targetEl = evt?.currentTarget as HTMLElement | null
 
@@ -57,7 +57,7 @@ export default function () {
     }
   }
 
-  const clickHouse = (id: number) => {
+  const clickHouse = () => {
     if (window.innerWidth < 1024) {
       cardOpenModal.value = true
     }

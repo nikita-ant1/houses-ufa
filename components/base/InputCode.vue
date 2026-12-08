@@ -45,35 +45,35 @@ const emit = defineEmits<{
 }>()
 const inputEl = ref<HTMLInputElement[]>([])
 const arrValue = ref(Array(3))
-const onInput = (e) => {
-  let value = e.target.value.replace(/[^\d]/gi, '').substring(0, 1)
-  e.target.value = value
+const onInput = (e: Event) => {
+  const input = e.currentTarget
+  if (!(input instanceof HTMLInputElement)) return
+  const value = input.value.replace(/[^\d]/gi, '').substring(0, 1)
+  input.value = value
   inputEl.value.forEach((inp, index) => {
-    if (value && inp === e.target && inputEl.value.length > index + 1) {
+    if (value && inp === input && inputEl.value.length > index + 1) {
       const nextEl = inputEl.value[index + 1]
-      // console.log(index);
       codeValue.value = value
-      if (inputEl.value[index + 1].value === '') nextEl.focus()
+      if (nextEl?.value === '') nextEl.focus()
     }
-    if (inp === e.target && inputEl.value.length >= index + 1) {
+    if (inp === input && inputEl.value.length >= index + 1) {
       arrValue.value.splice(index, 1, value)
     }
   })
 }
-const test = (e, index) => {
-  if (e.target.value.length > 0) {
-    e.target.value = ''
-  } else if (inputEl.value[index - 1]) {
-    const prevInput = inputEl.value[index - 1]
-    e.target.value = ''
-    prevInput.focus()
-    console.log(e.target.value)
+const test = (e: KeyboardEvent, index: number) => {
+  const input = e.currentTarget
+  if (!(input instanceof HTMLInputElement)) return
+  if (input.value.length > 0) {
+    input.value = ''
+  } else {
+    inputEl.value[index - 1]?.focus()
   }
 }
-const inputFocus = (e) => {
-  // console.log(e.target);
-  if (e.target.value) {
-    e.target.value = ''
+const inputFocus = (e: FocusEvent) => {
+  const input = e.currentTarget
+  if (input instanceof HTMLInputElement && input.value) {
+    input.value = ''
     onInput(e)
   }
 }

@@ -39,7 +39,7 @@
           <div v-if="index !== marks.length -1 && marks.length > 1" class=" tw-border-b tw-border-border00"></div>
         </template>
         <div
-          v-show="singleOfficeIdx !== null"
+          v-show="selectedOffice"
           class="tw-p-4 tw-grid tw-gap-4"
         >
           <BaseButton
@@ -53,26 +53,26 @@
               <span class="tw-text-body_s tw-leading-normal"> Назад </span>
             </div>
           </BaseButton>
-          <div v-if="singleOfficeIdx !== null" class="tw-flex tw-gap-4">
+          <div v-if="selectedOffice" class="tw-flex tw-gap-4">
             <div
-              v-if="marks[singleOfficeIdx] && marks[singleOfficeIdx].sight_picture"
+              v-if="selectedOffice.sight_picture"
               class="tw-w-10 tw-h-10 tw-rounded-lg tw-relative tw-overflow-hidden"
             >
               <img
-                :src="marks[singleOfficeIdx].sight_picture!.url"
+                :src="selectedOffice.sight_picture.url"
                 alt=""
                 class="tw-absolute tw-w-full tw-h-full tw-object-cover"
               />
             </div>
             <div>
-              <h4 v-if="marks[singleOfficeIdx]" class="tw-text-body_m tw-mb-1">
-                {{ marks[singleOfficeIdx].name }}
+              <h4 v-if="selectedOffice" class="tw-text-body_m tw-mb-1">
+                {{ selectedOffice.name }}
               </h4>
               <p
-                v-if="marks[singleOfficeIdx]"
+                v-if="selectedOffice"
                 class="tw-text-text01 tw-text-body_s2 -tw-tracking-875"
               >
-                {{ marks[singleOfficeIdx].address }}
+                {{ selectedOffice.address }}
               </p>
             </div>
           </div>
@@ -92,9 +92,9 @@
             />
             <BaseIcon name="paper" class=" tw-w-6 tw-h-6 tw-text-icon tw-absolute tw-right-4 tw-top-1/2 -tw-translate-y-1/2 tw-mt-1"/>
           </div>
-          <div v-if="singleOfficeIdx !== null && marks[singleOfficeIdx]" class="tw-grid tw-gap-2">
-            <p class="tw-text-h6" v-html="marks[singleOfficeIdx].phone_number"></p>
-            <p class="tw-text-body_s" v-html="marks[singleOfficeIdx].business_hours"></p>
+          <div v-if="selectedOffice" class="tw-grid tw-gap-2">
+            <p class="tw-text-h6" v-html="selectedOffice.phone_number"></p>
+            <p class="tw-text-body_s" v-html="selectedOffice.business_hours"></p>
           </div>
           <div class="tw-flex tw-gap-3">
             <BaseButton class="tw-flex-grow" @click="showForm"> Обратный звонок </BaseButton>
@@ -162,7 +162,7 @@
       />
 
       <div
-        v-show="singleOfficeIdx !== null"
+        v-show="selectedOffice"
         class="widget tw-absolute tw-z-10 tw-bottom-0 tw-left-0 tw-bg-base00 tw-px-4 tw-rounded-t-2xl tw-transition-transform tw-duration-300 tw-ease-in"
         :style="[
           hideWidget
@@ -179,27 +179,27 @@
         >
           <div class="tw-w-12 tw-h-1 tw-rounded-[50px] tw-bg-secondary"></div>
         </div>
-        <div v-if="singleOfficeIdx !== null" class="tw-p-4 tw-grid tw-gap-4 tw-bg-white tw-rounded-2xl">
+        <div v-if="selectedOffice" class="tw-p-4 tw-grid tw-gap-4 tw-bg-white tw-rounded-2xl">
           <div class="tw-flex tw-gap-4">
             <div
-              v-if="marks[singleOfficeIdx] && marks[singleOfficeIdx].sight_picture"
+              v-if="selectedOffice.sight_picture"
               class="tw-w-10 tw-h-10 tw-rounded-lg tw-relative tw-overflow-hidden"
             >
               <img
-                :src="marks[singleOfficeIdx].sight_picture!.url"
+                :src="selectedOffice.sight_picture.url"
                 alt=""
                 class="tw-absolute tw-w-full tw-h-full tw-object-cover"
               />
             </div>
             <div>
-              <h4 v-if="marks[singleOfficeIdx]" class="tw-text-body_l tw-mb-1">
-                {{ marks[singleOfficeIdx].name }}
+              <h4 v-if="selectedOffice" class="tw-text-body_l tw-mb-1">
+                {{ selectedOffice.name }}
               </h4>
               <p
-                v-if="marks[singleOfficeIdx]"
+                v-if="selectedOffice"
                 class="tw-text-text01 tw-text-body_xs -tw-tracking-875"
               >
-                {{ marks[singleOfficeIdx].address }}
+                {{ selectedOffice.address }}
               </p>
             </div>
           </div>
@@ -214,8 +214,8 @@
             id="suggest"
           />
           <div class="tw-grid tw-gap-2">
-            <p class="tw-text-h6" v-html="marks[singleOfficeIdx].phone_number"></p>
-            <p class="tw-text-body_s2 -tw-tracking-875" v-html="marks[singleOfficeIdx].business_hours"></p>
+            <p class="tw-text-h6" v-html="selectedOffice.phone_number"></p>
+            <p class="tw-text-body_s2 -tw-tracking-875" v-html="selectedOffice.business_hours"></p>
           </div>
           <div class="tw-flex tw-gap-3">
             <BaseButton class="tw-flex-grow" @click="showForm"> Обратный звонок </BaseButton>
@@ -253,6 +253,10 @@ const marks = computed(() => shopsList.value?.data ?? []);
 const nameStreet = ref('')
 const suggest = ref()
 const singleOfficeIdx = ref<number | null>(null)
+const selectedOffice = computed(() => {
+  const index = singleOfficeIdx.value
+  return index === null ? undefined : marks.value[index]
+})
 const openMap = ref(false)
 const updateSingleIdx = (idx: number) => {
   singleOfficeIdx.value = idx

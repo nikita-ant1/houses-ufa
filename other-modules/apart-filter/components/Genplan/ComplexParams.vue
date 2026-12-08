@@ -28,12 +28,10 @@
     entrances: House['entrances'],
     house: House | null,
     entrance: Entrance | null,
-    houseId: number | null,
-    entranceId: number | null,
   }>();
 
-  const houseId = defineModel<number | null>('houseId');
-  const entranceId = defineModel<number | null>('entranceId');
+  const houseId = defineModel<number | null>('houseId', { required: true });
+  const entranceId = defineModel<number | null>('entranceId', { required: true });
 
   const houseOpts = computed(() => {
     return props.houses.map((house) => ({ label: house.name, value: house.id }));
@@ -43,8 +41,8 @@
     return props.entrances.map((entrance) => ({ label: entrance.name, value: entrance.id }));
   });
 
-  const localHouse = computed(() => houseOpts.value.find(h => h.value === props.houseId) ?? null);
-  const localEntrance = computed(() => entranceOpts.value.find(e => e.value === props.entranceId) ?? null);
+  const localHouse = computed(() => houseOpts.value.find(h => h.value === houseId.value) ?? null);
+  const localEntrance = computed(() => entranceOpts.value.find(e => e.value === entranceId.value) ?? null);
 </script>
 
 <style scoped lang="scss">

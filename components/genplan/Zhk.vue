@@ -12,8 +12,8 @@
       >
         <g
           class="house"
-          @click="clickHouse(1)"
-          @mouseover="changeHouse($event, 1)"
+          @click="clickHouse"
+          @mouseover="changeHouse"
           @mouseleave="leaveHouse"
         >
           <path
@@ -93,8 +93,8 @@
         </g>
         <g
           class="house"
-          @click="clickHouse(2)"
-          @mouseover="changeHouse($event, 2)"
+          @click="clickHouse"
+          @mouseover="changeHouse"
           @mouseleave="leaveHouse"
         >
           <path
@@ -173,8 +173,8 @@
         </g>
         <g
           class="house"
-          @click="clickHouse(3)"
-          @mouseover="changeHouse($event, 3)"
+          @click="clickHouse"
+          @mouseover="changeHouse"
           @mouseleave="leaveHouse"
         >
           <path
@@ -253,8 +253,8 @@
         </g>
         <g
           class="house"
-          @click="clickHouse(4)"
-          @mouseover="changeHouse($event, 4)"
+          @click="clickHouse"
+          @mouseover="changeHouse"
           @mouseleave="leaveHouse"
         >
           <path

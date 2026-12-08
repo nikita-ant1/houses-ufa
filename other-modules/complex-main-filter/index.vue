@@ -54,7 +54,7 @@
   const complexStore = useComplexesStore();
 
   const filter = useFilter({
-    complex_id: complexStore.complexes?.data?.[0].id,
+    complex_id: complexStore.complexes?.data?.[0]?.id,
     price_type: 'price_total',
   });
 

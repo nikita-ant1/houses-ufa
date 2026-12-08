@@ -46,10 +46,7 @@ const data = computed(() => {
   return sortByPriority(response.value.data);
 });
 
-const firstGroupId = computed(() => {
-  if(data.value.length === 0) return -1;
-  return data.value[0].id;
-});
+const firstGroupId = computed(() => data.value[0]?.id ?? -1);
 
 function sortByPriority<T extends { priority: string }>(obj: T[]) {
   return obj.sort((a, b) => {

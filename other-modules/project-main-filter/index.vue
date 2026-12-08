@@ -60,7 +60,7 @@
   const townsStore = useTownsStore();
 
   const filter = useFilter({
-    town_id: townsStore.towns?.data?.[0].id,
+    town_id: townsStore.towns?.data?.[0]?.id,
     order_by_field: 'area_calc',
     order_by_direction: 'asc',
   });

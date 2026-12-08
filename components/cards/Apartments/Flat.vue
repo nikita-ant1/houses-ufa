@@ -91,7 +91,7 @@
         </p>
         <div class="tw-grid tw-gap-2 lg:tw-gap-4">
           <BaseButton>Забронировать</BaseButton>
-          <BaseButton theme="secondary">Получить консультацию</BaseButton>
+          <BaseButton theme="gray">Получить консультацию</BaseButton>
         </div>
       </div>
     </div>

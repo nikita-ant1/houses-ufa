@@ -105,7 +105,7 @@ async function createVisitor(): Promise<VisitorRes> {
   return data;
 }
 
-const signIn = async (value: { phone: string }, { resetForm }: any) => {
+const signIn = async () => {
   try {
     await createVisitor();
     authStore.setCurrentPhone(form.cellphone);

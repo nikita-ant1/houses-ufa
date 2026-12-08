@@ -1369,7 +1369,7 @@ const openPart = (id: number) => {
   }, 0)
 }
 function clickContent(e: Event) {
-  if (content.value && e.target && !e.target.closest('.indicator')) {
+  if (content.value && e.target instanceof Element && !e.target.closest('.indicator')) {
     activePartId.value = null
     content.value.removeEventListener('click', clickContent)
   }

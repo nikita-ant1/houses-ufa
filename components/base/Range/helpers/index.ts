@@ -1,7 +1,7 @@
 export function prettyValue(val: number) {
-  const [num, num2 = ''] = val.toString().split('.');
+  const [num = '', num2 = ''] = val.toString().split('.');
   const parts = num.match(/\d{1,3}(?=(\d{3})*$)/g);
-  return [parts!.join(' '), num2].filter(val => !!val).join(',');
+  return [parts?.join(' ') ?? num, num2].filter(val => !!val).join(',');
 }
 
 export function cutNotNumeric(str: string) {

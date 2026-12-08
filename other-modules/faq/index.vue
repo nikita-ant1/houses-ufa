@@ -13,9 +13,8 @@
   const store = useFaq();
 
   function initSectionId() {
-    if(store.filtredSectionList.length > 0) {
-      store.setCurrentSectionId(store.filtredSectionList[0].id);
-    }
+    const section = store.filtredSectionList[0];
+    if(section) store.setCurrentSectionId(section.id);
   }
 
   if(!store.sectionList) {

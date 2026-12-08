@@ -27,7 +27,7 @@
     }
 
     if(creditCalcStore.groupId === null) {
-      creditCalcStore.groupId = creditStore.creditProgs?.data[0].id ?? null;
+      creditCalcStore.groupId = creditStore.creditProgs?.data[0]?.id ?? null;
       await creditCalcStore.show();
     }
   }

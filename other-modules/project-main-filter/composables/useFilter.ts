@@ -52,7 +52,8 @@ export default function(initParams?: Partial<Params>) {
     let key: any;
     for(key in params) {
       const queryValue = route.query[key] ?? initParams[key];
-      const castedValue = (casts[key] && queryValue) ? casts[key](queryValue) : queryValue;
+      const cast = casts[key];
+      const castedValue = cast && queryValue ? cast(queryValue) : queryValue;
       params[key] = castedValue;
     }
   }

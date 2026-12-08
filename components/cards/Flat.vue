@@ -3,7 +3,7 @@
     class="tw-px-4 tw-py-6 lg:tw-p-6 xl:tw-p-10 tw-rounded-2xl tw-bg-white tw-flex tw-flex-col tw-gap-4 lg:tw-gap-6"
   >
     <div class="tw-flex tw-items-center tw-justify-between">
-      <a href="#" class="back" @click="$router.back">
+      <a href="#" class="back" @click="router.back">
         <img
           src="/images/icons/arrow_line_left.svg"
           width="24"
@@ -271,6 +271,8 @@
 
 <script setup lang="ts">
 import type { Swiper } from 'swiper'
+
+const router = useRouter()
 interface Props {
   isBuildingHouse?: false
 }

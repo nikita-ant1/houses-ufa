@@ -35,7 +35,7 @@
         <AlbumModalCard
           v-if="currentAlbum"
           :album="currentAlbum"
-          :prevAlbum="prevAlbum"
+          :prevAlbum="prevAlbum ?? null"
           @close="hide"
           @showPrev="showModal"
         />

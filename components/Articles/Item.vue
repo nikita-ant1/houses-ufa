@@ -17,26 +17,10 @@
 </template>
 
 <script setup lang="ts">
-  interface Article {
-    id:           number;
-    body:         string;
-    published_at: string | null;
-    source_url:   string;
-    title:        string;
-    type:         string;
-    likes_count:  number;
-    seo:          SEO;
-    slug:         string,
-  }
-
-  interface SEO {
-    description: string;
-    key_words:   string;
-    title:       string;
-  }
+  import type { ArticleListItem } from '@/types/articles';
 
   interface Props {
-    item: Article
+    item: ArticleListItem
   }
 
   defineProps<Props>();

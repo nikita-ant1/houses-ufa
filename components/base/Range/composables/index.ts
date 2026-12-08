@@ -17,7 +17,8 @@ export const useMovable = (
     const target = e.target as HTMLElement;
     newWindow._onTouchmove = (e: TouchEvent) => {
       e.preventDefault();
-      onMove({ x: e.touches[0].clientX}, target);
+      const touch = e.touches[0];
+      if(touch) onMove({ x: touch.clientX }, target);
     }
     window.addEventListener('touchmove', newWindow._onTouchmove);
     window.addEventListener('touchend', onTouchend);

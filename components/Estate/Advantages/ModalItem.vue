@@ -9,7 +9,7 @@
   >
     <div v-if="item.images.length" class="advantage-detail__media">
       <img
-        v-if="item.images.length === 1"
+        v-if="item.images.length === 1 && item.images[0]"
         class="advantage-detail__image"
         :src="item.images[0].url"
         :width="item.images[0].width"

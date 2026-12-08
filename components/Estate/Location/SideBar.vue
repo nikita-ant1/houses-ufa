@@ -14,11 +14,11 @@
           :style="{ '--color': '#4FBA78' }"
         ></div>
         <div
-          v-if="data[item.value]"
+          v-if="item.presentation"
           class="loc-item__icon-cover"
-          :style="{ '--color': data[item.value].color }"
+          :style="{ '--color': item.presentation.color }"
         >
-          <BaseIcon class="loc-item__icon" :name="data[item.value].icon" />
+          <BaseIcon class="loc-item__icon" :name="item.presentation.icon" />
         </div>
         <span class="loc-item__name">{{ item.title }}</span>
       </div>
@@ -50,13 +50,14 @@
     };
 
     locations.value.forEach(location => {
-      if(!list[location.type.value]) {
-        list[location.type.value] = Object.assign({}, location.type, { count: 1 });
+      const entry = list[location.type.value];
+      if(entry) {
+        entry.count++;
       } else {
-        list[location.type.value].count++;
+        list[location.type.value] = { ...location.type, count: 1 };
       }
     });
-    return Object.values(list);
+    return Object.values(list).map(item => ({ ...item, presentation: data[item.value] }));
   });
 
   function setCurrentType(value: string): void {

@@ -1,7 +1,7 @@
 <template>
   <div class="articles-filter">
     <Toolbar class="articles-filter__toolbar" />
-    <ListItems :loading="loading" :articles="articles" />
+    <ListItems :loading="loading" :articles="articles ?? null" />
   </div>
 </template>
 

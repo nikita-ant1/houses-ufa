@@ -66,7 +66,7 @@ export const useComplexProgress = defineStore('complexProgress', () => {
   const availableMonths = computed(() => {
     if(!albumData.value) return [];
     return albumData.value.data.map(item => ({
-      label: monthList[item.month],
+      label: monthList[item.month] ?? String(item.month),
       value: item.month,
     }));
   });

@@ -50,7 +50,7 @@
   const townsStore = useTownsStore();
 
   const filter = useFilter({
-    town_id: townsStore.towns?.data?.[0].id,
+    town_id: townsStore.towns?.data?.[0]?.id,
   });
 
   const showedGenplan = ref(true);

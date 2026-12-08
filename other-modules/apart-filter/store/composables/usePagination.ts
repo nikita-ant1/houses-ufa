@@ -35,15 +35,8 @@ function usePagination(meta: Ref<Meta | null>, page: Ref<number>, pagLen = 3) {
     ? meta.value.current_page - 2
     : meta.value.current_page - 1;
 
-    let endIndex = startIndex + pagLen;
-    let slice = pagesList.value.slice(startIndex, endIndex);
-
-    if(slice.length < pagLen) {
-      const last = slice[slice.length - 1];
-      slice = Array(pagLen).fill(0).map((_, i) => last - i).reverse();
-    }
-
-    return slice;
+    const slice = pagesList.value.slice(startIndex, startIndex + pagLen);
+    return slice.length < pagLen ? pagesList.value.slice(-pagLen) : slice;
   });
 
   const lastSec = computed<number[]>(() => {

@@ -11,7 +11,7 @@
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
-    "@yandex/ymaps3-types": "^0.0.12",
+    "@types/yandex-maps": "^2.1.36",
     "autoprefixer": "^10.4.21",
     "nuxt": "4.7.1",
     "nuxt-viewport": "2.6.1",

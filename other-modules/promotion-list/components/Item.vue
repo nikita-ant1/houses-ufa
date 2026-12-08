@@ -1,7 +1,7 @@
 <template>
   <RouterLink class="promo-list-item" :to="`/promotions/${item.slug}`">
     <img
-      v-if="item.image_mobile && $viewport.isLessThan('md')"
+      v-if="item.image_mobile && viewport.isLessThan('md')"
       class="promo-list-item__preview"
       :src="item.image_mobile.url"
       :width="item.image_mobile.width ?? 0"
@@ -28,6 +28,8 @@
 
 <script setup lang="ts">
   import type { PromotionListItem } from '@/types/promotions';
+
+  const viewport = useViewport();
 
   defineProps<{
     item: PromotionListItem,

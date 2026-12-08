@@ -30,9 +30,9 @@
 </template>
 <script setup lang="ts">
 const cardOpen = ref(false)
-const itemCardOpen = ref()
+const itemCardOpen = ref<(typeof marks)[number]>()
 const { fullscreenMap } = useStartSettingsMap()
-let sizeMap = [] as number[]
+let sizeMap: number[] = []
 
 const marks = [
   {
@@ -66,17 +66,15 @@ const marks = [
     text: 'с. Михайловка',
   },
 ]
-let map
+let map: ymaps.Map | undefined
 
 onMounted(() => {
   if (typeof ymaps !== 'undefined') {
-    console.log(ymaps);
-    
     ymaps.ready(init)
     function init() {
       // Создание карты.
 
-      map = new ymaps.Map(
+      const currentMap = map = new ymaps.Map(
         'map-complex',
         {
           center: [56.01448981, 54.71835837],
@@ -87,8 +85,7 @@ onMounted(() => {
           searchControlProvider: 'yandex#search',
         }
       )
-      let geoObjects = []
-      marks.forEach((item, i) => {
+      marks.forEach((item) => {
         var animatedLayout = ymaps.templateLayoutFactory.createClass(
           `<div class="complex-layout">
             <div class="complex-layout__img">
@@ -100,12 +97,10 @@ onMounted(() => {
             </div>
             </div>`,
           {
-            build: function () {
+            build: function (this: ymaps.templateLayoutFactory.PlacemarkLayout) {
               animatedLayout.superclass.build.call(this)
-              var element =
-                this.getParentElement().getElementsByClassName(
-                  'complex-layout'
-                )[0]
+              const element = this.getParentElement()?.querySelector<HTMLElement>('.complex-layout')
+              if (!element) return
               var smallShape = {
                 type: 'Circle',
                 coordinates: [25, 25],
@@ -125,32 +120,29 @@ onMounted(() => {
 
                 this.getData().geoObject.events.add(
                   'mouseenter',
-                  function (e) {
+                  () => {
                     if (window.innerWidth >= 1024) {
                       this.isActive = true
                       this.rebuild()
                     }
-                  },
-                  this
+                  }
                 )
 
                 this.getData().geoObject.events.add(
                   'mouseleave',
-                  function () {
+                  () => {
                     if (window.innerWidth >= 1024) {
                       if (this.isActive) this.isActive = false
                       this.rebuild()
                     }
-                  },
-                  this
+                  }
                 )
                 this.getData().geoObject.events.add(
                   'click',
-                  function (e) {
-                    itemCardOpen.value = marks[i]
+                  () => {
+                    itemCardOpen.value = item
                     cardOpen.value = true
-                  },
-                  this
+                  }
                 )
               }
             },
@@ -164,9 +156,9 @@ onMounted(() => {
             iconLayout: animatedLayout,
           }
         )
-        map.geoObjects.add(mark)
+        currentMap.geoObjects.add(mark)
       })
-      sizeMap = map.container.getSize()
+      sizeMap = currentMap.container.getSize()
     }
   }
 })
@@ -178,12 +170,15 @@ watch(cardOpen, (val) => {
 })
 
 watch(fullscreenMap, (val) => {
+  if (!map) return
   if (val) {
     map.container.getParentElement().style.height = window.screen.height + 'px'
     map.container.getParentElement().style.width = window.screen.width + 'px'
     map.container.fitToViewport()
   } else {
-    map.container.getParentElement().style.height = sizeMap[1] + 'px'
+    const height = sizeMap[1]
+    if (height === undefined) return
+    map.container.getParentElement().style.height = height + 'px'
     map.container.fitToViewport()
   }
 })

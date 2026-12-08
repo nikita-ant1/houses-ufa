@@ -41,37 +41,36 @@
   </div>
 </template>
 <script setup lang="ts">
+interface TableRow {
+  place: number | string
+  agentes: number | string
+  clients: number | string
+  count: number | string
+  summ: number | string
+}
+
 const props = defineProps<{
   headList: {
     name: string
     type: string
     sorted: boolean
   }[]
-  bodyList: {}[]
+  bodyList: TableRow[]
   colClass: string
 }>()
 const sortType = ref<'ab' | 'ba'>('ab')
-const targetSort = ref()
+const targetSort = ref<'summ'>()
 const ordersSorted = computed(() => {
-  if (sortType.value === 'ab')
-    return list.value.sort((a, b) => a[targetSort.value] - b[targetSort.value])
-  if (sortType.value === 'ba')
-    return list.value.sort((a, b) => b[targetSort.value] - a[targetSort.value])
+  if (!targetSort.value) return props.bodyList
+
+  const direction = sortType.value === 'ab' ? 1 : -1
+  return [...props.bodyList].sort((a, b) => direction * (Number(a.summ) - Number(b.summ)))
 })
 
-const list = ref([{}])
-
-const sorted = (target: string) => {
+const sorted = (target: 'summ') => {
   targetSort.value = target
-  console.log(sortType.value)
-  if (sortType.value === 'ab') return (sortType.value = 'ba')
-  if (sortType.value === 'ba') return (sortType.value = 'ab')
+  sortType.value = sortType.value === 'ab' ? 'ba' : 'ab'
 }
-onMounted(() => (list.value = props.bodyList))
-watch(
-  () => props.bodyList,
-  (val) => (list.value = val)
-)
 </script>
 <style lang="scss" scoped>
 .table-head {

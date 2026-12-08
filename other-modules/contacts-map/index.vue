@@ -9,7 +9,7 @@
       class="tw-bg-white tw-rounded-2xl tw-overflow-hidden tw-p-4 tw-absolute tw-z-10 tw-bottom-0 tw-w-full lg:tw-top-6 lg:tw-left-6 xl:tw-top-8 xl:tw-left-10 lg:tw-w-[375px] tw-shadow-shadow01 tw-h-fit"
     >
       <div
-        v-show="Number.isInteger(singleOfficeIdx) && singleOfficeIdx !== null"
+        v-if="selectedOffice"
         class="tw-p-4 tw-grid tw-gap-4"
       >
         <!-- <BaseButton
@@ -39,33 +39,33 @@
             class="tw-w-10 tw-h-10 tw-rounded-lg tw-relative tw-overflow-hidden"
           >
             <img
-              v-if="marks[singleOfficeIdx].photo"
-              :src="marks[singleOfficeIdx].photo"
+              v-if="selectedOffice.photo"
+              :src="selectedOffice.photo"
               alt=""
               class="tw-absolute tw-w-full tw-h-full tw-object-cover"
             />
           </div>
           <div>
-            <h4 v-if="marks[singleOfficeIdx]" class="tw-text-body_m tw-mb-1">
-              {{ marks[singleOfficeIdx].name }}
+            <h4 class="tw-text-body_m tw-mb-1">
+              {{ selectedOffice.name }}
             </h4>
             <p
-              v-if="marks[singleOfficeIdx].address"
+              v-if="selectedOffice.address"
               class="tw-text-text01 tw-text-body_s2 -tw-tracking-875"
             >
-              {{ marks[singleOfficeIdx].address }}
+              {{ selectedOffice.address }}
             </p>
           </div>
         </div>
 
-        <div v-if="marks[singleOfficeIdx]" class="tw-grid tw-gap-2">
-          <a class="tw-text-h6" v-if="marks[singleOfficeIdx].phone" :href="`tel:${marks[singleOfficeIdx].phone}`">
-            {{ marks[singleOfficeIdx].phone }}
+        <div class="tw-grid tw-gap-2">
+          <a class="tw-text-h6" v-if="selectedOffice.phone" :href="`tel:${selectedOffice.phone}`">
+            {{ selectedOffice.phone }}
           </a>
           <p
-            v-if="marks[singleOfficeIdx].workTime"
+            v-if="selectedOffice.workTime"
             class="tw-text-body_s tw-text-text01"
-            v-html="marks[singleOfficeIdx].workTime"
+            v-html="selectedOffice.workTime"
           ></p>
         </div>
         <div class="tw-flex tw-gap-3">
@@ -126,8 +126,9 @@ const marks = computed<Item[]>(() => {
 const nameStreet = ref('')
 const suggest = ref()
 const singleOfficeIdx = ref(0)
+const selectedOffice = computed(() => marks.value[singleOfficeIdx.value])
 const openMap = ref(false)
-const updateSingleIdx = (idx) => {
+const updateSingleIdx = (idx: number) => {
   singleOfficeIdx.value = idx
 }
 

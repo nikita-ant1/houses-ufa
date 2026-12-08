@@ -28,7 +28,7 @@
 
   onUnmounted(() => {
     if (flatCard.flatId !== id) return;
-    flatCard.data = null;
+    flatCard.data = undefined;
     flatCard.flatId = null;
   });
 

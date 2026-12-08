@@ -1,7 +1,7 @@
 <template>
   <button type="button" class="advantage-tile" @click="$emit('select')">
     <img
-      v-if="item.images.length"
+      v-if="item.images[0]"
       class="advantage-tile__image"
       :src="item.images[0].url"
       alt=""

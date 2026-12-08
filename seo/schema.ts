@@ -54,7 +54,7 @@ function estateFeatures(about?: ComplexOne['about'] | null) {
     if (!name || !value) return [];
 
     const measurement = value.match(/^(\d+(?:[.,]\d+)?)\s*(км|мин\.?)$/i);
-    if (measurement) {
+    if (measurement?.[1] && measurement[2]) {
       return [property(name, Number(measurement[1].replace(',', '.')), measurement[2].toLowerCase() === 'км' ? 'км' : 'минут')];
     }
 

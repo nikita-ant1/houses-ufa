@@ -29,7 +29,7 @@
   function getMonth(date: string) {
     const list = getMonts();
     const dt = new Date(date);
-    return list[dt.getMonth()];
+    return list[dt.getMonth()] ?? '';
   }
 
   const curMonth = computed(() => {

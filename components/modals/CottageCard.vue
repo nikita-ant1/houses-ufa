@@ -201,7 +201,7 @@ const tabs = [
   },
 ]
 onMounted(() => {
-  tab.value = tabs[0].name
+  tab.value = tabs[0]?.name ?? ''
 })
 
 const activeIndex = ref(0)

@@ -113,8 +113,8 @@
 
   function setInitHands() {
     if(!controlsRef.value) return;
-    const hands = controlsRef.value.childNodes as NodeListOf<HTMLElement>;
-    setHandPosInPx(value.value ?? props.min, hands[0], 0);
+    const hand = controlsRef.value.firstElementChild;
+    if(hand instanceof HTMLElement) setHandPosInPx(value.value ?? props.min, hand, 0);
   };
 
   function withInsertedLabel(val: NumOrNull) {

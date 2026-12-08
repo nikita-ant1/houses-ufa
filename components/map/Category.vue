@@ -15,22 +15,22 @@
 
         <button
           v-for="markType in markTypes"
-          @click="typeMark = Object.keys(markType)[0]"
-          :class="{ active: typeMark === Object.keys(markType)[0] }"
+          @click="typeMark = markType.value"
+          :class="{ active: typeMark === markType.value }"
         >
           <div class="type">
             <img
               :src="
                 '/images/icons/marks/' +
-                Object.keys(markType)[0] +
+                markType.value +
                 '.svg'
               "
-              :alt="Object.values(markType)[0]"
+              :alt="markType.label"
             />
-            <span>{{ Object.values(markType)[0] }}</span>
+            <span>{{ markType.label }}</span>
           </div>
           <div class="count">
-            {{ filterMap(Object.keys(markType)[0]).length }}
+            {{ filterMap(markType.value).length }}
           </div>
         </button>
       </div>
@@ -56,22 +56,22 @@
 
           <button
             v-for="markType in markTypes"
-            @click="typeMark = Object.keys(markType)[0]"
-            :class="{ active: typeMark === Object.keys(markType)[0] }"
+            @click="typeMark = markType.value"
+            :class="{ active: typeMark === markType.value }"
           >
             <div class="type">
               <img
                 :src="
                   '/images/icons/marks/' +
-                  Object.keys(markType)[0] +
+                  markType.value +
                   '.svg'
                 "
-                :alt="Object.values(markType)[0]"
+                :alt="markType.label"
               />
-              <span>{{ Object.values(markType)[0] }}</span>
+              <span>{{ markType.label }}</span>
             </div>
             <div class="count">
-              {{ filterMap(Object.keys(markType)[0]).length }}
+              {{ filterMap(markType.value).length }}
             </div>
           </button>
         </div>
@@ -102,7 +102,7 @@
 </template>
 <script setup lang="ts">
 const { fullscreenMap } = useStartSettingsMap()
-let sizeMap = [] as number[]
+let sizeMap: number[] = []
 const typeMark = ref('all')
 const marks = [
   {
@@ -149,28 +149,14 @@ const marks = [
   },
 ]
 const markTypes = [
-  {
-    bank: 'Банки',
-  },
-  { basket: 'Магазины и ТЦ' },
-  {
-    restaurant: 'Кафе и рестораны',
-  },
-  {
-    park: 'Парки',
-  },
-  {
-    entertainment: 'Музеи, театры, кино',
-  },
-  {
-    education: 'Школы и ВУЗы',
-  },
-  {
-    health: 'Спорт',
-  },
-  {
-    sport: 'Красота и здоровье',
-  },
+  { value: 'bank', label: 'Банки' },
+  { value: 'basket', label: 'Магазины и ТЦ' },
+  { value: 'restaurant', label: 'Кафе и рестораны' },
+  { value: 'park', label: 'Парки' },
+  { value: 'entertainment', label: 'Музеи, театры, кино' },
+  { value: 'education', label: 'Школы и ВУЗы' },
+  { value: 'health', label: 'Спорт' },
+  { value: 'sport', label: 'Красота и здоровье' },
 ]
 const filterMap = (type: string) => {
   return marks.filter((item) => item.type === type)
@@ -181,15 +167,15 @@ const marksFilter = computed(() => {
     return item.type === typeMark.value
   })
 })
-let map
-let clusterer
+let map: ymaps.Map | undefined
+let clusterer: ymaps.Clusterer | undefined
 onMounted(() => {
   if (typeof ymaps !== 'undefined') {
     ymaps.ready(init)
     function init() {
       // Создание карты.
 
-      map = new ymaps.Map(
+      const currentMap = map = new ymaps.Map(
         'map-category',
         {
           center: [56.01607131, 54.7286735],
@@ -203,12 +189,10 @@ onMounted(() => {
       var animatedLayoutMain = ymaps.templateLayoutFactory.createClass(
         `<div class="square_main-layout"><img src="/images/img/country_real_estate.png" width="64" height="64"><span class="square_main-layout-text">Главный офис</span></div>`,
         {
-          build: function () {
+          build: function (this: ymaps.templateLayoutFactory.PlacemarkLayout) {
             animatedLayoutMain.superclass.build.call(this)
-            var element =
-              this.getParentElement().getElementsByClassName(
-                'square_main-layout'
-              )[0]
+            const element = this.getParentElement()?.querySelector<HTMLElement>('.square_main-layout')
+            if (!element) return
             var smallShape = {
               type: 'Circle',
               coordinates: [0, 0],
@@ -228,34 +212,31 @@ onMounted(() => {
 
               this.getData().geoObject.events.add(
                 'mouseenter',
-                function (e) {
+                () => {
                   if (window.innerWidth >= 1024) {
                     this.isActive = true
                     this.rebuild()
                   }
-                },
-                this
+                }
               )
 
               this.getData().geoObject.events.add(
                 'mouseleave',
-                function () {
+                () => {
                   if (window.innerWidth >= 1024) {
                     if (this.isActive) this.isActive = false
                     this.rebuild()
                   }
-                },
-                this
+                }
               )
               this.getData().geoObject.events.add(
                 'click',
-                function (e) {
+                () => {
                   if (window.innerWidth < 1024) {
                     this.isActive = !this.isActive
                     this.rebuild()
                   }
-                },
-                this
+                }
               )
             }
           },
@@ -270,7 +251,7 @@ onMounted(() => {
           iconLayout: animatedLayoutMain,
         }
       )
-      clusterer = new ymaps.Clusterer({
+      const currentClusterer = clusterer = new ymaps.Clusterer({
         // Макет метки кластера pieChart.
         clusterIconLayout: 'default#pieChart',
         clusterIconShape: {
@@ -289,17 +270,15 @@ onMounted(() => {
         // Определяет наличие поля balloon.
         hasBalloon: false,
       })
-      let geoObjects = []
+      const geoObjects: ymaps.Placemark[] = []
       marksFilter.value.forEach((item, i) => {
         var animatedLayout = ymaps.templateLayoutFactory.createClass(
           `<div class="square_layout"><img src=${item.href} width="32" height="32"><span class="square_layout-text">${item.title}</span></div>`,
           {
-            build: function () {
+            build: function (this: ymaps.templateLayoutFactory.PlacemarkLayout) {
               animatedLayout.superclass.build.call(this)
-              var element =
-                this.getParentElement().getElementsByClassName(
-                  'square_layout'
-                )[0]
+              const element = this.getParentElement()?.querySelector<HTMLElement>('.square_layout')
+              if (!element) return
               var smallShape = {
                 type: 'Circle',
                 coordinates: [0, 0],
@@ -319,34 +298,31 @@ onMounted(() => {
 
                 this.getData().geoObject.events.add(
                   'mouseenter',
-                  function (e) {
+                  () => {
                     if (window.innerWidth >= 1024) {
                       this.isActive = true
                       this.rebuild()
                     }
-                  },
-                  this
+                  }
                 )
 
                 this.getData().geoObject.events.add(
                   'mouseleave',
-                  function () {
+                  () => {
                     if (window.innerWidth >= 1024) {
                       if (this.isActive) this.isActive = false
                       this.rebuild()
                     }
-                  },
-                  this
+                  }
                 )
                 this.getData().geoObject.events.add(
                   'click',
-                  function (e) {
+                  () => {
                     if (window.innerWidth < 1024) {
                       this.isActive = !this.isActive
                       this.rebuild()
                     }
-                  },
-                  this
+                  }
                 )
               }
             },
@@ -363,10 +339,10 @@ onMounted(() => {
         )
       })
 
-      clusterer.add(geoObjects)
+      currentClusterer.add(geoObjects)
 
-      map.geoObjects.add(clusterer).add(mainMark)
-      sizeMap = map.container.getSize()
+      currentMap.geoObjects.add(currentClusterer).add(mainMark)
+      sizeMap = currentMap.container.getSize()
     }
   }
 })
@@ -380,16 +356,18 @@ const getColor = (type: string) => {
   if (type === 'restaurant') return '#48CCA4'
   if (type === 'sport') return '#F1704F'
 }
-watch(typeMark, (val) => {
-  clusterer.removeAll()
+watch(typeMark, () => {
+  const currentClusterer = clusterer
+  if (!currentClusterer) return
+  currentClusterer.removeAll()
   marksFilter.value.forEach((item) => {
     var animatedLayout = ymaps.templateLayoutFactory.createClass(
       `<div class="square_layout"><img src=${item.href} width="32" height="32"><span class="square_layout-text">${item.title}</span></div>`,
       {
-        build: function () {
+        build: function (this: ymaps.templateLayoutFactory.PlacemarkLayout) {
           animatedLayout.superclass.build.call(this)
-          var element =
-            this.getParentElement().getElementsByClassName('square_layout')[0]
+          const element = this.getParentElement()?.querySelector<HTMLElement>('.square_layout')
+          if (!element) return
           var smallShape = {
             type: 'Circle',
             coordinates: [0, 0],
@@ -409,26 +387,24 @@ watch(typeMark, (val) => {
 
             this.getData().geoObject.events.add(
               'mouseenter',
-              function (e) {
+              () => {
                 this.isActive = true
                 this.rebuild()
-              },
-              this
+              }
             )
 
             this.getData().geoObject.events.add(
               'mouseleave',
-              function () {
+              () => {
                 if (this.isActive) this.isActive = false
                 this.rebuild()
-              },
-              this
+              }
             )
           }
         },
       }
     )
-    clusterer.add(
+    currentClusterer.add(
       new ymaps.Placemark(
         // Координаты метки
         item.coords,
@@ -442,13 +418,16 @@ watch(typeMark, (val) => {
   })
 })
 watch(fullscreenMap, (val) => {
+  if (!map) return
   if (val) {
     map.container.getParentElement().style.height = window.screen.height + 'px'
     map.container.getParentElement().style.width = window.screen.width + 'px'
     map.container.fitToViewport()
   } else {
-    map.container.getParentElement().style.height = sizeMap[1] + 'px'
-    map.container.getParentElement().style.width = sizeMap[0] + 'px'
+    const [width, height] = sizeMap
+    if (width === undefined || height === undefined) return
+    map.container.getParentElement().style.height = height + 'px'
+    map.container.getParentElement().style.width = width + 'px'
     map.container.fitToViewport()
   }
 })

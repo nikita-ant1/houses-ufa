@@ -1,5 +1,5 @@
 <template>
-  <ReadmoreList :articles="store.articles" :loading="store.loading" />
+  <ReadmoreList :articles="store.articles ?? null" :loading="store.loading" />
 </template>
 
 <script setup lang="ts">
