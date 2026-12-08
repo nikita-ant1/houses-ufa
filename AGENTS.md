@@ -1,7 +1,7 @@
-# CLAUDE.md
+# AGENTS.md
 
-Сайт для просмотра недвидимости (квартиры, коттеджи, таунхаусы). Nuxt 4 (SSR), Vue 3, TypeScript, Pinia, Tailwind + SCSS.
-Бэкенд — отдельный API (`https://admin.gkufa.ru/api/`), в этом репозитории только фронт.
+Сайт для просмотра недвижимости (квартиры, коттеджи, таунхаусы). Nuxt 4 (SSR), Vue 3, TypeScript, Pinia, Tailwind CSS 3 + SCSS.
+Бизнес-API работает отдельно (`https://admin.gkufa.ru/api/`). В репозитории находятся фронтенд и серверные маршруты Nitro для SEO.
 
 ## Статус проекта и планы
 
@@ -11,19 +11,23 @@
   если задача касается legacy-участка, правим в рамках задачи и отдельно отмечаем, что стоит переделать.
 - Проблемы, которые серьёзно влияют на работоспособность, можно исправлять сразу, по ходу задачи (сообщая пользователю об этом).
 - Nuxt 4.7.1 с `future.compatibilityVersion: 5`, Vue 3 и Pinia 3. Версии пакетов зафиксированы в `package-lock.json`.
-- **Node 26 LTS**. Используйте `nvm use` из корня проекта и `npm ci` для установки зависимостей.
+- `srcDir: '.'` в `nuxt.config.ts` задаёт корень проекта как каталог приложения. `pages/`, `components/`, `layouts/` и `plugins/` находятся в корне, туда же указывают `@/` и `~/`.
+- **Node 26 LTS** для разработки, сборки и запуска. Точная версия указана в `.nvmrc`. Используйте `nvm use` из корня проекта и `npm ci` для установки зависимостей.
 
 ## Команды
 
 ```bash
 npm run dev       # dev-сервер, http://localhost:3000
+npm run typecheck # проверка типов приложения и серверного кода
 npm run build     # production-сборка (.output)
 npm run preview   # предпросмотр сборки
 ```
 
-Для проверки типов есть `npm run typecheck`. Автотесты и ESLint отсутствуют. Prettier настроен (`.prettierrc.json`: без `;`, одинарные кавычки, `trailingComma: es5`),
+Автотесты и ESLint отсутствуют. Prettier настроен (`.prettierrc.json`: без `;`, одинарные кавычки, `trailingComma: es5`),
 но код в основном написан **с точками с запятой**, так что следуем стилю файла, который правим, и не переформатируем файлы целиком.
 Работу интерфейса проверяем в браузере через `npm run dev` или `npm run preview` после сборки.
+
+Nuxt генерирует TypeScript-конфиги в `.nuxt/` при `nuxt prepare`. Корневой `tsconfig.json` ссылается на конфиги приложения, сервера, общего кода и Node. Для импорта типов используем `import type`. В компонентах динамических страниц можно уточнить маршрут через `useRoute<'complexes-id'>()`.
 
 ## Части приложения
 
@@ -66,18 +70,20 @@ npm run preview   # предпросмотр сборки
 - `components/` — авто-импортируемые компоненты, общие для разных сущностей (`Estate/*`, `cards/*`, `modals/*`, `genplan/*` ...).
   Имена формируются из пути: `components/Estate/Cards/Flat.vue` → `<EstateCardsFlat>`.
 - `components/base/` — базовый UI-кит: `BaseButton`, `BaseInput`, `BaseModal`, `BaseIcon`, `BaseSkeleton`, `BaseSelect`,
-  `BaseTabsGroup`/`BaseTabsGroupItem`, `BaseRange`, `BaseCheckbox` и т.д. Перед тем как писать новый UI-элемент, проверь, нет ли его здесь.
+  `BaseTabsGroup`/`BaseTabsGroupItem`, `BaseRange`, `BaseCheckbox` и т.д. Перед тем как писать новый UI-элемент, проверь, нет ли его здесь. Модалки и уведомления используют `Teleport` в `#teleports`.
 - `components/auth/` — авторизация и регистрация. Это **модальное окно, а не страница**: `<Auth />` в `layouts/default.vue`, состояние в `stores/auth` (`openPopup`, `type: 'signIn' | 'register'`, `selectRole`). Шаги входа/регистрации лежат в `signIn/`, `register/{buyer,agent,agency,owner}/`.
 - `stores/` — глобальные pinia-сторы: `auth`, `complexes`, `towns`, `slugs`, `favorites`, `menu`, `contacts`, `breadcrumbs`, `notify`, `loaders`, `pages/*`.
 - `repositories/` + `plugins/01.fetch.ts` + `plugins/02.api.ts` — **новый** HTTP-слой (см. ниже).
-- `composables/` — авто-импортируемые хелперы (`useDataOrFail`, `usePageSeo`, `usePageMicro`, `useGoal`, legacy `useDataFetch` / `useSeqDataFetch`...).
+- `composables/` — авто-импортируемые хелперы (`useDataOrFail`, `usePageSeo`, `useJsonLd`, `useGoal`, legacy `useDataFetch` / `useSeqDataFetch`...).
 - `utils/api.ts` — `unpackData()` (авто-импорт).
 - `types/` — общие типы сущностей (`estate/*`, `response` с `Response<T>` / `ResponseSimple<T>` / `Meta` и т.д.).
 - `helpers/tokens.ts` — работа с токеном в cookies (`token`, `type`).
-- `seo/pages/*` — статические фолбэки мета-тегов, `seo/301/*` — карты редиректов.
+- `seo/pages/*` — статические метаданные страниц, `seo/schema.ts` — построители JSON-LD, `seo/301/*` — карты редиректов.
+- `server/` — маршруты Nitro и их утилиты. Серверные зависимости импортируем явно, например `defineEventHandler` из `h3` и `useRuntimeConfig` из `nuxt/server`.
 - `scripts/*` — сторонние скрипты (Я.Карты, Я.Метрика, Roistat, Envybox, пиксели, SmartCaptcha), подключаются в `nuxt.config.ts` (большая часть только в `$production`).
 - `assets/icons/*.svg` — SVG-спрайт (`vite-plugin-svg-icons`), используется через `<BaseIcon name="..." />` (id `icon-[dir]-[name]`).
-- `directives/`, `plugins/` — `v-click-outside`, `v-pretty`, maska, vee-validate, `$notify`, `$loaders`, форматирование дат и сумм.
+- `directives/`, `plugins/` — `v-click-outside`, `v-pretty`, Maska 3 (`maska/vue`), vee-validate 4, `$notify`, `$loaders`, форматирование дат и сумм.
+- `plugins/swiper.ts` регистрирует `<Swiper>` и `<SwiperSlide>` из `swiper/vue`, подключает модули `Autoplay`, `EffectFade`, `Navigation`, `Pagination` и нужные стили. Настройки слайдера задаём в компоненте.
 
 ## Работа с API: целевой подход
 
@@ -110,6 +116,7 @@ npm run preview   # предпросмотр сборки
    const loading = res.pending;
    ```
    `unpackData` достаёт `.data` из ответа вида `{ data: T }`.
+   В Nuxt 4 данные `useAsyncData` и `useFetch` по умолчанию поверхностно реактивны. Если нужно обновить вложенное поле или дописать элементы, присваивай новое значение `data.value`.
 4. Мутации (POST и т.п.) вызываем напрямую: `await api.purchase.bindReferral(body)` в `try/catch` + `notify.create(...)`.
 
 Эталонные примеры: `pages/documents.vue`, `lk-modules/motivation-strategies-list/index.vue`,
@@ -118,7 +125,7 @@ npm run preview   # предпросмотр сборки
 
 **Важно про baseURL:** `$appFetch` использует `runtimeConfig.public.rootApi` (`.../api/`), поэтому публичные эндпоинты в репозиториях пишутся
 с префиксом `lobby/` (`lobby/estate/...`), а эндпоинты ЛК — с префиксом роли (`b2t/...`, `b2c/...`).
-`$appFetch` сам подставляет `Authorization: Bearer <token>` из cookie, а на 401 чистит токены и редиректит на `/`.
+`$appFetch` подставляет `Authorization: Bearer <token>` из cookie через `options.headers.set()`. В общем случае при 401 чистит токены и ведёт на `/`. Для истёкшей сессии на `/lk/b2t` дополнительно сохраняет адрес возврата и открывает форму входа агента.
 
 ### Legacy-подходы (переносим на репозитории, когда трогаем код)
 
@@ -132,18 +139,24 @@ npm run preview   # предпросмотр сборки
 
 - Токен и тип пользователя хранятся в cookies `token` / `type` на 30 дней (`helpers/tokens.ts`).
 - `middleware/01.setup.global.ts`: если есть токен, проверяет его через `GET {type}/ping` и выставляет `authStore.isAuth` / `userType`.
-- `middleware/auth.ts` (вешается на страницы ЛК): без авторизации запоминает `failedRoutePath`, открывает модалку входа и отменяет навигацию.
-  После входа `authStore.showLK()` ведёт на сохранённый путь или на `/lk/{userType}`.
+- `middleware/auth.ts` запоминает `failedRoutePath` для гостя. При клиентской навигации в ЛК открывает форму входа и отменяет переход. При прямом открытии ссылки ведёт на `/` и открывает форму после `app:mounted`. После входа `authStore.showLK()` ведёт на сохранённый путь или на `/lk/{userType}`.
 - `logout()` чистит cookies и делает полную перезагрузку страницы.
 
 ## Прочие глобальные механики
 
-- `middleware/estates.global.ts` при первой навигации грузит списки ЖК, посёлков и слагов (`stores/complexes`, `towns`, `slugs`). На них опираются меню и фильтры.
+- `middleware/estates.global.ts` загружает отсутствующие в сторе списки ЖК и посёлков. На них опираются меню и фильтры.
 - `middleware/favorite.global.ts`: для гостя избранное хранится в localStorage, для авторизованного синхронизируется с бэком.
 - `middleware/trilling-route-slash.global.ts`: 301-редирект с URL со слешем на конце (только на сервере).
-- SEO: `usePageSeo(url, fallback)` и `usePageMicro('<page>.json')` (JSON-LD) тянут данные с отдельного SEO-сервиса `appConfig.seoBase`. Хлебные крошки задаются через `useBreadcrumbsStore().set([...])`.
 - Цели Метрики: `useGoal('<goal>').execute()`, список целей в `composables/useGoal/data.ts`, срабатывают только в PROD.
 - Брейкпоинты (`nuxt-viewport`, desktop-first, `maxWidth`): `lg` 1420.9, `md` 1023.9, `sm` 767.9. В SCSS они автоматически доступны как миксины `@include lg/md/sm` (`assets/css/mixins/screens.scss`).
+
+## SEO и sitemap
+
+- `usePageSeo(input, options)` принимает метаданные из `seo/pages/` или из ответа API. Он задаёт теги и canonical. Через `options` можно передать хлебные крошки, явно указать сохраняемые в canonical параметры запроса и добавить JSON-LD. Разметку формируют `useJsonLd` и построители из `seo/schema.ts`.
+- Ссылки на ЖК и посёлки формируем через `getEstatePath()` из `utils/estate-paths.ts`. Функция использует slug, а если он пуст, подставляет ID. `useEstateDetails` учитывает старые ID и позволяет перенаправить на канонический URL.
+- `/robots.txt` читает правила из `server/assets/robots.txt` и добавляет ссылку на карту. Для robots, sitemap и canonical можно задать канонический домен через `NUXT_PUBLIC_SITE_URL`. По умолчанию используется origin запроса.
+- `/sitemap.xml` отдаёт снимок из `.data/sitemap.json`. Путь можно переопределить через `NUXT_SITEMAP_FILE`. Для проверки первого сбора укажи путь к ещё не созданному файлу. При запросе без снимка или со снимком старше 12 часов начинается фоновое обновление через `repositories/sitemap.ts`. Пока первого снимка нет, маршрут возвращает `503`. Если уже есть снимок, он доступен и во время обновления. Успешный ответ поддерживает повторную проверку по `ETag` и `Last-Modified`.
+- Первый сбор может занять несколько минут. Очередь в `server/utils/sitemap-requests.ts` выполняет до двух запросов за партию с паузой в 10 секунд между партиями. Ошибки обновления записываются в журнал сервера с префиксом `[sitemap] Failed to refresh:`.
 
 ## Стили
 
@@ -158,7 +171,7 @@ npm run preview   # предпросмотр сборки
   (копии получили id `townProgress`, `b2tBindObject*`, `b2tClientProfile`).
 - Копипаста: `lk-modules/b2t/bind-object` — копия `other-modules/main-filter`; `b2c/ipoteka` ≈ `b2t/ipoteka`, `b2c/book` ≈ `b2t/book`, `PersonalData*` и т.д. Если чинишь баг в одной копии, проверь остальные и скажи о них пользователю.
 - Есть неиспользуемые импорты и закомментированный код (например, `components/auth/index.vue`). Это нормальное состояние legacy, отдельно не чистим, если об этом не просили.
-- Хост бэка и ключи захардкожены в `nuxt.config.ts` → `definePublicConfig()`, `.env` не используется.
+- Значения API по умолчанию заданы в `definePublicConfig()` в `nuxt.config.ts`. Параметры `runtimeConfig` можно переопределять переменными окружения Nuxt, например `NUXT_PUBLIC_ROOT_API` и `NUXT_PUBLIC_BASE_URL` для двух базовых адресов API.
 
 ## Git
 
