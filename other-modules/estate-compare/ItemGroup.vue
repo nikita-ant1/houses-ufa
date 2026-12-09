@@ -15,8 +15,6 @@
   </div>
 </template>
 <script setup lang="ts">
-import { group } from 'console'
-
 const itemGroupProps = withDefaults(
   defineProps<{
     title: string
