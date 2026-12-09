@@ -49,6 +49,8 @@
   import { useCreditProgramCalc } from '../store';
   import { useCreditPrograms } from '@/stores/credit-programs';
 
+  const emit = defineEmits<{ selectProgram: [id: number] }>();
+
   const creditCalc = useCreditProgramCalc();
   const creditProg = useCreditPrograms();
 
@@ -59,7 +61,7 @@
   });
 
   function updateCurrentProg(val: { id: number, name: string }) {
-    creditCalc.groupId = val.id;
+    emit('selectProgram', val.id);
   }
 
   function updateCost(val: number | null) {

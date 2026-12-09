@@ -6,18 +6,21 @@ import { useSeqPagination } from './useSeqPagination';
 export function useSeqDataFetch<T>(url: string | Ref<string>, options: UseFetchOptions<Response<T[]>>, initialPage = 1) {
   const { $appFetch } = useNuxtApp();
   const baseURL = useRuntimeConfig().public.baseURL;
+  const requestOrigin = useRequestURL().origin;
   const page = ref(initialPage);
   const loadingNext = ref(false);
   const query = computed(() => ({ ...toValue(options.query), page: page.value }));
-  let loadedQuery: Record<string, unknown> | undefined;
+  const requestByResponse = new WeakMap<Response<T[]>, string>();
 
   const response = useDataFetch<Response<T[]>>(url, {
     immediate: false,
     watch: false,
     ...options,
     query,
-    onResponse({ options }) {
-      loadedQuery = { ...options.query };
+    onResponse({ request, response }) {
+      if (response.ok && typeof request === 'string' && Array.isArray(response._data?.data)) {
+        requestByResponse.set(response._data, request);
+      }
     },
   });
   const meta = computed(() => response.data.value?.meta ?? null);
@@ -32,12 +35,19 @@ export function useSeqDataFetch<T>(url: string | Ref<string>, options: UseFetchO
 
     loadingNext.value = true;
     try {
-      const chunk = await $appFetch<Response<T[]>>(unref(url), {
-        baseURL,
-        query: { ...(loadedQuery ?? query.value), page: nextPage },
-      });
+      const request = requestByResponse.get(toRaw(current));
+      const nextUrl = request ? new URL(request, requestOrigin) : undefined;
+      nextUrl?.searchParams.set('page', String(nextPage));
+      const chunk = nextUrl
+        ? await $appFetch<Response<T[]>>(nextUrl.href)
+        : await $appFetch<Response<T[]>>(unref(url), {
+          baseURL,
+          query: { ...query.value, page: nextPage },
+        });
       if (response.data.value !== current || response.pending.value) return;
-      response.data.value = { ...chunk, data: [...current.data, ...chunk.data] };
+      const merged = { ...chunk, data: [...current.data, ...chunk.data] };
+      if (request) requestByResponse.set(merged, request);
+      response.data.value = merged;
       page.value = nextPage;
     } finally {
       loadingNext.value = false;

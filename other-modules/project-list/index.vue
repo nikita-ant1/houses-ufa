@@ -23,17 +23,19 @@
   });
 
   const store = useProjectList();
+  const listKey = computed(() => `project-list-view:${props.excludeId ?? ''}:${props.townId ?? ''}`);
 
-  store.type = 'all';
-  store.executeId = undefined;
-  store.townId = undefined;
-
-  await useAsyncData(async () => {
+  watch(listKey, () => {
+    store.type = 'all';
     store.executeId = props.excludeId;
     store.townId = props.townId;
+    store.pagination.setPage(1);
+  }, { immediate: true, flush: 'sync' });
+
+  await useLazyAsyncData(listKey, async () => {
     await store.show();
     return true;
-  }, { lazy: true });
+  });
 </script>
 
 <style scoped lang="scss">

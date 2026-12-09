@@ -25,8 +25,8 @@
 
   const api = useNuxtApp().$api;
   const res = await useAsyncData(
+    () => `project-card:${projectId.value}`,
     unpackData(() => api.towns.projects.show(projectId.value)),
-    { watch: [ projectId ] },
   );
   const data = useDataOrFail(res);
 

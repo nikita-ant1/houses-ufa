@@ -1,7 +1,7 @@
 <template>
   <div class="credit-calc">
     <div class="credit-calc__grid">
-      <Params class="credit-calc__left" />
+      <Params class="credit-calc__left" @select-program="selectProgram" />
       <div class="credit-calc__right">
         <ItemList />
       </div>
@@ -21,27 +21,24 @@
 
   const loading = computed(() => creditStore.loading || creditCalcStore.loading);
 
-  async function show() {
-    if(creditStore.creditProgs === null) {
+  await useLazyAsyncData(async () => {
+    if(!creditStore.creditProgs) {
       await creditStore.show();
     }
 
-    if(creditCalcStore.groupId === null) {
-      creditCalcStore.groupId = creditStore.creditProgs?.data[0]?.id ?? null;
+    creditCalcStore.groupId ??= creditStore.creditProgs?.data[0]?.id ?? null;
+    if(creditCalcStore.groupId !== null) {
       await creditCalcStore.show();
     }
+    return Boolean(creditCalcStore.creditOffers);
+  });
+
+  function selectProgram(id: number) {
+    if(creditCalcStore.groupId === id) return;
+    creditCalcStore.groupId = id;
+    creditCalcStore.offerIds = [];
+    creditCalcStore.show();
   }
-
-  await useLazyAsyncData(() => {
-    return show();
-  });
-
-  watch(() => creditCalcStore.groupId, (val) => {
-    if(val && creditCalcStore.creditOffers !== null) {
-      creditCalcStore.show();
-      creditCalcStore.offerIds = [];
-    }
-  });
 </script>
 
 <style scoped lang="scss">

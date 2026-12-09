@@ -36,8 +36,11 @@
   const creditStore = useCreditPrograms();
   const creditCalc = useCreditProgramCalc();
 
-  if(creditStore.creditProgs === null) {
-    await useLazyAsyncData(() => creditStore.show());
+  if(!creditStore.creditProgs) {
+    await useLazyAsyncData(async () => {
+      await creditStore.show();
+      return Boolean(creditStore.creditProgs);
+    });
   }
 
   const items = computed(() => creditStore.creditProgs?.data ?? []);

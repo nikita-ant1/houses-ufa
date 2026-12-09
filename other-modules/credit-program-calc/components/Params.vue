@@ -55,6 +55,8 @@
   import { useAuthStore } from '@/stores/auth';
   import { usePublicHeader } from '@/other-modules/public-header/store/index';
 
+  const emit = defineEmits<{ selectProgram: [id: number] }>();
+
   const creditCalc = useCreditProgramCalc();
   const creditProg = useCreditPrograms();
   const lkStore = useLkStore();
@@ -69,7 +71,7 @@
   });
 
   function updateCurrentProg(val: { id: number, name: string }) {
-    creditCalc.groupId = val.id;
+    emit('selectProgram', val.id);
   }
 
   function updateCost(val: number | null) {
