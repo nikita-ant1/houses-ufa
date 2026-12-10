@@ -67,20 +67,28 @@ const { viewport, currentIndex, syncCurrentItem, goToItem } =
 .advantages-modal {
   display: flex;
   flex-direction: column;
-  width: min(80vw, 1450px);
-  height: 94vh;
-  height: 94dvh;
-  max-height: 100%;
-  margin-inline: auto;
+  width: 100%;
+  height: calc(100vh - 64px);
+  max-height: 800px;
+  max-width: 1400px;
+  margin: 0 auto;
   overflow: hidden;
   border-radius: 16px;
   background: white;
+
+  @include md {
+    max-height: 700px;
+  }
 
   &__header {
     display: flex;
     justify-content: flex-end;
     padding: 10px 32px;
     border-bottom: 1px solid theme('colors.border00');
+
+    @include md {
+      padding: 8px 16px;
+    }
   }
 
   &__close {
@@ -102,15 +110,6 @@ const { viewport, currentIndex, syncCurrentItem, goToItem } =
     overflow-y: auto;
     overscroll-behavior: contain;
     scrollbar-gutter: stable;
-  }
-
-  @include md {
-    width: 100%;
-    max-height: calc(100dvh - 64px);
-
-    &__header {
-      padding: 8px 16px;
-    }
   }
 }
 </style>
